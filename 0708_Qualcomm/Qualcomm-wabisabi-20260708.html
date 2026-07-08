@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qualcomm QCOM 研究報告｜侘寂風呈現</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #ebe5d8;
+      --paper-deep: #d9cfbd;
+      --ink: #25231f;
+      --muted: #6e675c;
+      --line: rgba(53, 48, 40, .18);
+      --line-strong: rgba(53, 48, 40, .38);
+      --moss: #63715b;
+      --indigo: #394457;
+      --rust: #9d5f43;
+      --clay: #b58a68;
+      --rice: #f7f2e8;
+      --shadow: 0 18px 55px rgba(40, 34, 25, .11);
+      --radius: 6px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 21% 8%, rgba(99, 113, 91, .16), transparent 22rem),
+        linear-gradient(90deg, rgba(37, 35, 31, .035) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(37, 35, 31, .025) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 34px 34px, 34px 34px, auto;
+      font-family: ui-serif, "Songti TC", "Noto Serif TC", Georgia, serif;
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .42;
+      background-image:
+        radial-gradient(rgba(37, 35, 31, .13) .45px, transparent .6px),
+        radial-gradient(rgba(157, 95, 67, .10) .35px, transparent .7px);
+      background-size: 7px 7px, 11px 11px;
+      mix-blend-mode: multiply;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .18em;
+    }
+
+    .scroll-meter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 20;
+      background: transparent;
+    }
+
+    .scroll-meter span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--rust), var(--moss), var(--indigo));
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+      gap: 44px;
+      align-items: center;
+      padding: 56px 0 34px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .seal {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      color: var(--rust);
+      font: 700 26px/1 ui-serif, "Songti TC", serif;
+      transform: rotate(-5deg);
+      margin-bottom: 28px;
+      background: rgba(247, 242, 232, .4);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 650;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(46px, 8vw, 104px);
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 48px);
+    }
+
+    h3 {
+      font-size: 20px;
+    }
+
+    .subtitle {
+      max-width: 690px;
+      margin: 24px 0 0;
+      color: #3c3831;
+      font-size: clamp(18px, 2.1vw, 24px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    button,
+    .plain-link {
+      min-height: 42px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: rgba(247, 242, 232, .58);
+      color: var(--ink);
+      padding: 9px 14px;
+      font: 600 14px/1 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    button:hover,
+    .plain-link:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 252, 244, .78);
+      border-color: rgba(53, 48, 40, .55);
+    }
+
+    .plain-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .verdict-panel {
+      align-self: stretch;
+      display: grid;
+      align-content: end;
+      gap: 16px;
+    }
+
+    .verdict {
+      position: relative;
+      min-height: 420px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      background:
+        linear-gradient(145deg, rgba(247, 242, 232, .78), rgba(217, 207, 189, .5)),
+        repeating-linear-gradient(-7deg, rgba(37,35,31,.04) 0 1px, transparent 1px 8px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .verdict::after {
+      content: "";
+      position: absolute;
+      inset: auto -70px -70px auto;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(157, 95, 67, .24);
+      transform: rotate(18deg);
+    }
+
+    .verdict strong {
+      display: block;
+      margin-top: 12px;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.05;
+    }
+
+    .verdict p {
+      max-width: 390px;
+      margin: 18px 0 0;
+      color: var(--muted);
+    }
+
+    .price-band {
+      margin-top: 32px;
+    }
+
+    .band-track {
+      position: relative;
+      height: 16px;
+      margin: 16px 0 9px;
+      border: 1px solid var(--line);
+      background: linear-gradient(90deg, var(--moss), #918261, var(--clay), var(--rust), var(--indigo));
+      border-radius: 999px;
+    }
+
+    .band-marker {
+      position: absolute;
+      left: 53%;
+      top: 50%;
+      width: 14px;
+      height: 32px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--rice);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 4px 14px rgba(37, 35, 31, .18);
+    }
+
+    .band-labels {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font: 12px/1.2 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .ticker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .ticker div {
+      min-height: 92px;
+      padding: 16px;
+      background: rgba(247, 242, 232, .64);
+    }
+
+    .ticker span {
+      display: block;
+      color: var(--muted);
+      font: 12px/1.2 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .ticker b {
+      display: block;
+      margin-top: 9px;
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+      padding: 34px 0 80px;
+    }
+
+    .toc {
+      position: sticky;
+      top: 22px;
+      border-left: 1px solid var(--line);
+      padding-left: 18px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 8px 0;
+      color: var(--muted);
+      font: 14px/1.35 ui-sans-serif, system-ui, sans-serif;
+      text-decoration: none;
+    }
+
+    .toc a.active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(260px, .42fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: rgba(247, 242, 232, .58);
+      box-shadow: 0 10px 28px rgba(40, 34, 25, .05);
+    }
+
+    .panel h3 {
+      margin-bottom: 10px;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-12 { grid-column: 1 / -1; }
+
+    .quiet {
+      color: var(--muted);
+    }
+
+    mark,
+    .hl {
+      padding: .06em .28em .12em;
+      border-radius: 4px;
+      color: inherit;
+      background: linear-gradient(180deg, transparent 24%, rgba(181, 138, 104, .34) 24% 86%, transparent 86%);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hl-buy {
+      background: linear-gradient(180deg, transparent 22%, rgba(99, 113, 91, .34) 22% 86%, transparent 86%);
+    }
+
+    .hl-risk {
+      background: linear-gradient(180deg, transparent 22%, rgba(157, 95, 67, .34) 22% 86%, transparent 86%);
+    }
+
+    .hl-valuation {
+      background: linear-gradient(180deg, transparent 22%, rgba(57, 68, 87, .25) 22% 86%, transparent 86%);
+    }
+
+    .no-highlights mark,
+    .no-highlights .hl,
+    .no-highlights .hl-buy,
+    .no-highlights .hl-risk,
+    .no-highlights .hl-valuation {
+      padding: 0;
+      background: transparent;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .metric-row span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .metric-row b {
+      font-size: 19px;
+      white-space: nowrap;
+    }
+
+    .bar-set {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 72px;
+      gap: 12px;
+      align-items: center;
+      font: 13px/1.35 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .bar-shell {
+      height: 13px;
+      border: 1px solid var(--line);
+      background: rgba(37, 35, 31, .05);
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    .bar-fill {
+      width: var(--w);
+      height: 100%;
+      background: var(--c, var(--moss));
+      border-radius: 999px;
+    }
+
+    .chart {
+      width: 100%;
+      min-height: 300px;
+    }
+
+    .axis {
+      stroke: rgba(53, 48, 40, .26);
+      stroke-width: 1;
+    }
+
+    .line-revenue {
+      fill: none;
+      stroke: var(--moss);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .line-fcf {
+      fill: none;
+      stroke: var(--rust);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dot {
+      fill: var(--rice);
+      stroke-width: 2;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(247, 242, 232, .54);
+      font: 12px/1 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .thesis {
+      font-size: 22px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .callout {
+      border-left: 3px solid var(--rust);
+      padding: 18px 22px;
+      background: rgba(157, 95, 67, .08);
+      color: #40382f;
+    }
+
+    .risk-board {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .risk {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(247, 242, 232, .48);
+    }
+
+    .risk strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .risk small {
+      color: var(--muted);
+      font: 12px/1.45 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .risk[data-level="high"] {
+      border-color: rgba(157, 95, 67, .55);
+    }
+
+    .risk[data-level="medium"] {
+      border-color: rgba(99, 113, 91, .5);
+    }
+
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .scenario-tabs button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--rice);
+    }
+
+    .scenario-card {
+      min-height: 210px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: rgba(247, 242, 232, .58);
+    }
+
+    .target-price {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1;
+    }
+
+    .scenario-detail {
+      margin-top: 14px;
+      color: var(--muted);
+    }
+
+    .price-zones {
+      display: grid;
+      gap: 10px;
+    }
+
+    .zone {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .zone:last-child {
+      border-bottom: 0;
+    }
+
+    .zone b {
+      color: var(--indigo);
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(247, 242, 232, .54);
+      margin-top: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 700;
+    }
+
+    details p,
+    details ul {
+      margin: 0;
+      padding: 0 18px 18px;
+      color: #433d34;
+    }
+
+    .footer {
+      padding: 40px 0 70px;
+      color: var(--muted);
+      font: 13px/1.6 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .compact .detail-copy,
+    .compact details {
+      display: none;
+    }
+
+    .ink-mode {
+      --paper: #24231f;
+      --paper-deep: #323028;
+      --ink: #ece5d6;
+      --muted: #bab09d;
+      --line: rgba(236, 229, 214, .16);
+      --line-strong: rgba(236, 229, 214, .38);
+      --rice: #2f2d26;
+      --shadow: 0 18px 55px rgba(0, 0, 0, .28);
+    }
+
+    .ink-mode .verdict,
+    .ink-mode .panel,
+    .ink-mode .scenario-card,
+    .ink-mode .risk,
+    .ink-mode details,
+    .ink-mode .ticker div {
+      background: rgba(47, 45, 38, .72);
+    }
+
+    .ink-mode .subtitle,
+    .ink-mode .callout,
+    .ink-mode details p,
+    .ink-mode details ul {
+      color: #dfd6c4;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .layout,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .toc {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2px 14px;
+        border-left: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 22px;
+      }
+
+      .ticker {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .span-4,
+      .span-5,
+      .span-6,
+      .span-7 {
+        grid-column: 1 / -1;
+      }
+
+      .risk-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        width: min(100% - 22px, var(--max));
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      .ticker {
+        grid-template-columns: 1fr;
+      }
+
+      .bar-row,
+      .zone {
+        grid-template-columns: 1fr;
+      }
+
+      .verdict {
+        min-height: 360px;
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-meter" aria-hidden="true"><span id="scrollMeter"></span></div>
+
+  <header class="shell hero">
+    <div>
+      <div class="seal" aria-hidden="true">高</div>
+      <p class="eyebrow">AI Berkshire Research · Wabi-sabi edition</p>
+      <h1>Qualcomm<br>研究報告</h1>
+      <p class="subtitle">好生意、合理價格，但<mark class="hl-risk">安全邊際不厚</mark>。把<mark>專利授權</mark>的確定性，與<mark class="hl-risk">手機週期、Apple 替代、中國集中度</mark>分開看。</p>
+      <div class="hero-actions" aria-label="頁面工具">
+        <a class="plain-link" href="#decision">看結論</a>
+        <a class="plain-link" href="#valuation">看估值</a>
+        <button type="button" id="toggleCompact">簡讀模式</button>
+        <button type="button" id="toggleHighlight">關閉高亮</button>
+        <button type="button" id="toggleInk">墨色模式</button>
+      </div>
+    </div>
+
+    <aside class="verdict-panel" aria-label="核心判斷">
+      <div class="verdict">
+        <p class="eyebrow">目前立場</p>
+        <strong>觀察 / 小倉</strong>
+        <p>目前採樣價約 <mark class="hl-valuation">183.74 美元</mark>。更理想買點在 <mark class="hl-buy">150-170 美元</mark>；低於 <mark class="hl-buy">150 美元</mark>才更接近認真建倉區。</p>
+        <div class="price-band" aria-label="價格區間">
+          <div class="band-track">
+            <span class="band-marker" title="目前採樣價約 183.74 美元"></span>
+          </div>
+          <div class="band-labels">
+            <span>&lt;150 建倉</span>
+            <span>170-190 觀察</span>
+            <span>&gt;240 減倉</span>
+          </div>
+        </div>
+      </div>
+      <div class="ticker" id="tickerMetrics"></div>
+    </aside>
+  </header>
+
+  <div class="shell layout">
+    <nav class="toc" aria-label="章節導覽">
+      <a href="#bias">偏見自覺</a>
+      <a href="#data">核心數據</a>
+      <a href="#business">生意本質</a>
+      <a href="#moat">護城河</a>
+      <a href="#risk">風險清單</a>
+      <a href="#management">管理層</a>
+      <a href="#trend">產業趨勢</a>
+      <a href="#valuation">估值</a>
+      <a href="#decision">行動清單</a>
+    </nav>
+
+    <main>
+      <section id="bias">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">偏見自覺</p>
+            <h2>先處理共識陷阱</h2>
+          </div>
+            <p class="section-note">QCOM 是 <mark>A 級資訊充裕</mark>公司。資料多不等於確定性高，關鍵是辨識哪些結論已被市場充分定價。</p>
+        </div>
+        <div class="grid">
+          <article class="panel span-6">
+            <h3>AI 可研究性評級：A 級</h3>
+            <p>上市時間長、SEC 文件完整、第三方財務數據充分。主要陷阱是複述“行動晶片龍頭 + 汽車/AI 多元化”的市場共識，而忽略<mark class="hl-risk">價格和負面路徑</mark>。</p>
+          </article>
+          <article class="panel span-6">
+            <h3>本報告的克制點</h3>
+            <p>財務和分部數據信賴度高；<mark class="hl-risk">汽車/IoT、端側 AI 和資料中心</mark>的長期彈性仍依賴推理，不能當作已兌現事實。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="data">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">核心數據</p>
+            <h2>現金流強，但成長還要證明</h2>
+          </div>
+          <p class="section-note">財務數據截至 <mark>FY2026 Q2</mark>；行情採樣為 <mark>2026-07-07</mark> 美股盤中。</p>
+        </div>
+        <div class="grid">
+          <article class="panel span-5">
+            <h3>目前定價</h3>
+            <div class="metric-list" id="valuationMetrics"></div>
+          </article>
+          <article class="panel span-7">
+            <h3>收入與 FCF 趨勢</h3>
+            <svg class="chart" id="trendChart" role="img" aria-label="Qualcomm 近年收入與自由現金流趨勢"></svg>
+          </article>
+          <article class="panel span-12">
+            <h3>FY2025 收入結構</h3>
+            <div class="bar-set" id="segmentBars"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="business">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">生意本質</p>
+            <h2>兩層生意，不同品質</h2>
+          </div>
+          <p class="section-note">QTL 像收費站，QCT 像每年重打一場的工程競賽。</p>
+        </div>
+        <p class="thesis">Qualcomm 的利潤品質由<mark>無線標準必要專利</mark>托底，成長想像由 <mark>Snapdragon/Dragonwing</mark> 平台在手機、汽車、IoT、PC/XR 和端側 AI 中繼續擴張。</p>
+        <div class="grid" style="margin-top: 22px;">
+          <article class="panel span-6">
+            <h3>QTL 專利授權</h3>
+            <p>FY2025 收入 55.82 億美元，稅前利潤 40.43 億美元，<mark class="hl-buy">利潤率 72%</mark>。成長慢，但現金屬性和資本效率極高。</p>
+            <div class="tag-row">
+              <span class="tag">高利潤率</span>
+              <span class="tag">標準必要專利</span>
+              <span class="tag">監管敏感</span>
+            </div>
+          </article>
+          <article class="panel span-6">
+            <h3>QCT 晶片平台</h3>
+            <p>FY2025 收入 383.67 億美元，占公司收入 <mark class="hl-valuation">86.6%</mark>。規模大，但受<mark class="hl-risk">手機週期、先進製程成本、客戶自研和競品上攻</mark>影響。</p>
+            <div class="tag-row">
+              <span class="tag">規模主引擎</span>
+              <span class="tag">技術迭代</span>
+              <span class="tag">週期波動</span>
+            </div>
+          </article>
+          <article class="panel span-12 callout">
+            段永平式追問：這門生意好在哪？答案是“用<mark>全球無線標準必要專利</mark>收稅，再把<mark>最強連接/低功耗運算能力</mark>賣給安卓、汽車和邊緣設備客戶”。
+          </article>
+        </div>
+      </section>
+
+      <section id="moat">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">護城河</p>
+            <h2>護城河正在換形狀</h2>
+          </div>
+          <p class="section-note"><mark>專利層仍深</mark>；<mark class="hl-risk">手機晶片層變窄</mark>；<mark class="hl-buy">汽車平台層正在變寬</mark>。</p>
+        </div>
+        <div class="grid">
+          <article class="panel span-4">
+            <h3>最寬：專利</h3>
+            <p><mark>QTL</mark> 仍是核心護城河。只要蜂巢式終端繼續存在，標準必要專利就有持續收費能力。</p>
+          </article>
+          <article class="panel span-4">
+            <h3>承壓：手機</h3>
+            <p><mark class="hl-risk">Apple modem 自研、MediaTek 高階化、安卓 OEM 自研</mark>傾向，會壓縮晶片層的長期確定性。</p>
+          </article>
+          <article class="panel span-4">
+            <h3>變寬：汽車</h3>
+            <p>汽車平台認證複雜、設計週期長，鎖定強度高；但<mark class="hl-risk">收入兌現慢</mark>，不能提前全部資本化。</p>
+          </article>
+        </div>
+        <details open>
+          <summary>巴菲特式追問</summary>
+          <p>10 年後 <mark>QTL 專利護城河</mark>高機率仍在；<mark class="hl-risk">QCT 晶片護城河</mark>只有在 Qualcomm 持續領先功耗、連接和系統整合時才在。摧毀路徑是客戶垂直整合、授權監管打擊、先進製程成本失控。</p>
+        </details>
+      </section>
+
+      <section id="risk">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">反過來想</p>
+            <h2>聰明人為什麼不買</h2>
+          </div>
+          <p class="section-note">空方核心不是 Qualcomm 會消失，而是它可能從成長平台降級為<mark class="hl-risk">手機週期現金流公司</mark>。</p>
+        </div>
+        <div class="risk-board" id="riskBoard"></div>
+        <div class="panel span-12" style="margin-top: 16px;">
+          <h3>最可能犯錯的地方</h3>
+          <p class="detail-copy">把“技術強”和“投資回報好”混在一起。<mark>QTL</mark> 的品質不能直接套用到整家公司，因為 <mark class="hl-risk">QCT 仍占收入 86.6%</mark>，而 QCT 是週期與競爭業務。</p>
+        </div>
+      </section>
+
+      <section id="management">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">管理層</p>
+            <h2>技術型 CEO，資本配置仍要看價格</h2>
+          </div>
+          <p class="section-note">Cristiano Amon 的策略匹配度高；<mark>Nuvia</mark> 與<mark class="hl-buy">汽車平台</mark>是關鍵驗證點。</p>
+        </div>
+        <div class="grid">
+          <article class="panel span-6">
+            <h3>做對的事</h3>
+            <p>收購 Nuvia 取得 <mark>Oryon 自研 CPU</mark> 能力；推動汽車、IoT、PC/XR 和端側 AI，降低單一手機依賴。</p>
+          </article>
+          <article class="panel span-6">
+            <h3>需要繼續監督</h3>
+            <p>TTM 回購 117.77 億美元，分紅穩定。現金流支撐沒問題，關鍵是<mark class="hl-risk">高位回購和後續併購是否保持價格紀律</mark>。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="trend">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">文明趨勢</p>
+            <h2>趨勢真，但價值捕獲不均衡</h2>
+          </div>
+          <p class="section-note"><mark>5G/6G、端側 AI、智慧汽車</mark>是真趨勢；投資回報取決於 Qualcomm 能否分到足夠利潤池。</p>
+        </div>
+        <div class="grid">
+          <article class="panel span-4">
+            <h3>最穩</h3>
+            <p>無線連接與專利授權。</p>
+          </article>
+          <article class="panel span-4">
+            <h3>最有彈性</h3>
+            <p>汽車平台與端側 AI 帶來的 ASP、換機和新設備機會。</p>
+          </article>
+          <article class="panel span-4">
+            <h3>最不確定</h3>
+            <p>AI 資料中心推理和客戶客製化晶片的真實利潤池。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="valuation">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">估值</p>
+            <h2>20 倍利潤，不是錯價</h2>
+          </div>
+          <p class="section-note">目前估值隱含約 <mark class="hl-valuation">3.5% 長期 FCF 成長</mark>，預期不激進，但<mark class="hl-risk">安全邊際也不厚</mark>。</p>
+        </div>
+        <div class="grid">
+          <article class="panel span-5">
+            <h3>三情境估值</h3>
+            <div class="scenario-tabs" id="scenarioTabs"></div>
+            <div class="scenario-card" id="scenarioCard"></div>
+          </article>
+          <article class="panel span-7">
+            <h3>價格區間</h3>
+            <div class="price-zones">
+              <div class="zone"><b>&lt;150</b><span><mark class="hl-buy">風險補償較充分</mark>，可認真建倉。</span></div>
+              <div class="zone"><b>150-170</b><span>對手機週期和 Apple 流失有較好補償，<mark class="hl-buy">可分批買入</mark>。</span></div>
+              <div class="zone"><b>170-190</b><span>接近目前，價格合理但<mark class="hl-risk">安全邊際一般</mark>。</span></div>
+              <div class="zone"><b>190-220</b><span>需要<mark>汽車/IoT 與端側 AI</mark>繼續兌現。</span></div>
+              <div class="zone"><b>&gt;240</b><span>已預支較多第二曲線成功，基本面未加速則<mark class="hl-risk">考慮減倉</mark>。</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="decision">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">決策備忘錄</p>
+            <h2>行動清單</h2>
+          </div>
+          <p class="section-note">結論是“好公司，目前價格適合<mark class="hl-buy">理性持有或小倉觀察</mark>”。</p>
+        </div>
+        <div class="grid">
+          <article class="panel span-6">
+            <h3>空倉者</h3>
+            <p><mark class="hl-buy">觀察或小倉</mark>。更理想買點在 <mark class="hl-buy">150-170 美元</mark>，或等 QCT 手機壓力釋放後確認汽車/IoT 延續成長。</p>
+          </article>
+          <article class="panel span-6">
+            <h3>持倉者</h3>
+            <p><mark class="hl-buy">繼續持有</mark>。若成本低於 170 美元，可以讓 <mark class="hl-valuation">6%+ FCF yield 和 2% 股息</mark>繼續工作。</p>
+          </article>
+          <article class="panel span-6">
+            <h3>加倉訊號</h3>
+            <p>股價跌入 <mark class="hl-buy">150-170 美元</mark>；汽車收入連續 2-3 季超預期；QTL 續約穩定；Apple 替代影響小於預期。</p>
+          </article>
+          <article class="panel span-6">
+            <h3>減倉訊號</h3>
+            <p><mark class="hl-risk">中國收入受政策衝擊；QTL 授權重談惡化；汽車成長失速；QCT 毛利率連續下行</mark>；股價超過 240 美元但基本面未加速。</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>資料源：SEC FY2026 Q2 10-Q、SEC FY2025 10-K、StockAnalysis、MarketWatch。原始 Markdown：Qualcomm 研究報告-20260707.md。頁面為靜態 HTML/CSS/JS 呈現，不構成投資建議。</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const metrics = [
+      ["股價採樣", "$183.74"],
+      ["市值", "$193.66B"],
+      ["P/FCF", "15.49x"],
+      ["FCF Yield", "6.45%"]
+    ];
+
+    const valuationRows = [
+      ["PE（TTM）", "20.08x"],
+      ["P/FCF", "15.49x"],
+      ["股息率", "2.00%"],
+      ["TTM FCF", "125.02 億美元"],
+      ["淨債務", "54.71 億美元"],
+      ["EV", "199.13B 美元"]
+    ];
+
+    const segments = [
+      { name: "QCT Handsets", value: 277.93, pct: 62.8, color: "#63715b" },
+      { name: "QCT IoT", value: 66.17, pct: 14.9, color: "#394457" },
+      { name: "QTL Licensing", value: 55.82, pct: 12.6, color: "#9d5f43" },
+      { name: "QCT Automotive", value: 39.57, pct: 8.9, color: "#b58a68" },
+      { name: "Other", value: 2.75, pct: 0.6, color: "#7f7769" }
+    ];
+
+    const trend = [
+      { year: "FY21", revenue: 335.66, fcf: 86.48 },
+      { year: "FY22", revenue: 442.00, fcf: 68.34 },
+      { year: "FY23", revenue: 358.20, fcf: 98.49 },
+      { year: "FY24", revenue: 389.62, fcf: 111.61 },
+      { year: "FY25", revenue: 442.84, fcf: 128.20 },
+      { year: "TTM", revenue: 444.87, fcf: 125.02 }
+    ];
+
+    const risks = [
+      ["Apple modem 替代快於預期", "高機率 / 中高影響", "high"],
+      ["中國政策或國產替代加速", "中機率 / 極高影響", "high"],
+      ["汽車收入兌現慢於預期", "中機率 / 中高影響", "medium"],
+      ["QTL 授權重談不利", "中低機率 / 高影響", "medium"],
+      ["MediaTek 高階份額提升", "中機率 / 中影響", "medium"],
+      ["先進製程成本上升", "中機率 / 中影響", "medium"]
+    ];
+
+    const scenarios = {
+      bull: {
+        label: "樂觀",
+        price: "$325.3",
+        detail: "EPS 年增速 +14%，目標 PE 24x，3 年股價漲跌 +77.1%，含股息總回報約 +83.1%。"
+      },
+      base: {
+        label: "中性",
+        price: "$201.8",
+        detail: "EPS 年增速 +7%，目標 PE 18x，3 年股價漲跌 +9.8%，含股息總回報約 +15.8%。"
+      },
+      bear: {
+        label: "悲觀",
+        price: "$100.2",
+        detail: "EPS 年增速 -3%，目標 PE 12x，3 年股價漲跌 -45.5%，含股息總回報約 -39.5%。"
+      }
+    };
+
+    const tickerMetrics = document.querySelector("#tickerMetrics");
+    tickerMetrics.innerHTML = metrics.map(([label, value]) => `<div><span>${label}</span><b>${value}</b></div>`).join("");
+
+    const valuationMetrics = document.querySelector("#valuationMetrics");
+    valuationMetrics.innerHTML = valuationRows.map(([label, value]) => `<div class="metric-row"><span>${label}</span><b>${value}</b></div>`).join("");
+
+    const segmentBars = document.querySelector("#segmentBars");
+    segmentBars.innerHTML = segments.map(item => `
+      <div class="bar-row">
+        <span>${item.name}</span>
+        <div class="bar-shell"><div class="bar-fill" style="--w:${item.pct}%;--c:${item.color}"></div></div>
+        <strong>${item.pct}%</strong>
+      </div>
+    `).join("");
+
+    const riskBoard = document.querySelector("#riskBoard");
+    riskBoard.innerHTML = risks.map(([name, meta, level]) => `
+      <article class="risk" data-level="${level}">
+        <strong>${name}</strong>
+        <small>${meta}</small>
+      </article>
+    `).join("");
+
+    function drawTrend() {
+      const svg = document.querySelector("#trendChart");
+      const width = svg.clientWidth || 680;
+      const height = 310;
+      const pad = { left: 44, right: 22, top: 28, bottom: 42 };
+      const maxValue = 470;
+      const minValue = 50;
+      const x = index => pad.left + index * ((width - pad.left - pad.right) / (trend.length - 1));
+      const y = value => pad.top + (maxValue - value) * ((height - pad.top - pad.bottom) / (maxValue - minValue));
+      const path = key => trend.map((d, i) => `${i ? "L" : "M"} ${x(i).toFixed(1)} ${y(d[key]).toFixed(1)}`).join(" ");
+
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.innerHTML = `
+        <line class="axis" x1="${pad.left}" y1="${height - pad.bottom}" x2="${width - pad.right}" y2="${height - pad.bottom}"></line>
+        <line class="axis" x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${height - pad.bottom}"></line>
+        <path class="line-revenue" d="${path("revenue")}"></path>
+        <path class="line-fcf" d="${path("fcf")}"></path>
+        ${trend.map((d, i) => `
+          <circle class="dot" cx="${x(i)}" cy="${y(d.revenue)}" r="4" style="stroke: var(--moss)"></circle>
+          <circle class="dot" cx="${x(i)}" cy="${y(d.fcf)}" r="4" style="stroke: var(--rust)"></circle>
+          <text x="${x(i)}" y="${height - 15}" text-anchor="middle" font-size="12" fill="currentColor">${d.year}</text>
+        `).join("")}
+        <text x="${pad.left}" y="18" font-size="12" fill="currentColor">收入</text>
+        <text x="${pad.left + 48}" y="18" font-size="12" fill="currentColor">FCF</text>
+      `;
+    }
+
+    function renderScenario(key) {
+      const scenario = scenarios[key];
+      document.querySelector("#scenarioCard").innerHTML = `
+        <p class="eyebrow">${scenario.label}情境目標價</p>
+        <p class="target-price">${scenario.price}</p>
+        <p class="scenario-detail">${scenario.detail}</p>
+      `;
+      document.querySelectorAll("#scenarioTabs button").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.scenario === key));
+      });
+    }
+
+    const scenarioTabs = document.querySelector("#scenarioTabs");
+    scenarioTabs.innerHTML = Object.entries(scenarios).map(([key, item]) => `
+      <button type="button" data-scenario="${key}" aria-pressed="false">${item.label}</button>
+    `).join("");
+    scenarioTabs.addEventListener("click", event => {
+      const button = event.target.closest("button[data-scenario]");
+      if (button) renderScenario(button.dataset.scenario);
+    });
+
+    const navLinks = [...document.querySelectorAll(".toc a")];
+    const sections = navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+      });
+    }, { rootMargin: "-38% 0px -58% 0px", threshold: 0 });
+    sections.forEach(section => observer.observe(section));
+
+    document.querySelector("#toggleCompact").addEventListener("click", event => {
+      document.body.classList.toggle("compact");
+      event.currentTarget.textContent = document.body.classList.contains("compact") ? "完整模式" : "簡讀模式";
+    });
+
+    document.querySelector("#toggleHighlight").addEventListener("click", event => {
+      document.body.classList.toggle("no-highlights");
+      event.currentTarget.textContent = document.body.classList.contains("no-highlights") ? "開啟高亮" : "關閉高亮";
+    });
+
+    document.querySelector("#toggleInk").addEventListener("click", event => {
+      document.body.classList.toggle("ink-mode");
+      event.currentTarget.textContent = document.body.classList.contains("ink-mode") ? "紙色模式" : "墨色模式";
+    });
+
+    function updateScrollMeter() {
+      const doc = document.documentElement;
+      const scrolled = doc.scrollTop / (doc.scrollHeight - doc.clientHeight);
+      document.querySelector("#scrollMeter").style.width = `${Math.max(0, Math.min(1, scrolled)) * 100}%`;
+    }
+
+    window.addEventListener("scroll", updateScrollMeter, { passive: true });
+    window.addEventListener("resize", drawTrend);
+    drawTrend();
+    renderScenario("base");
+    updateScrollMeter();
+  </script>
+</body>
+</html>
