@@ -3,10 +3,98 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=./0707_MU/">
-    <title>AI 基建投資研究</title>
+    <title>投資研究文章索引</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #efe8db;
+        --ink: #29251f;
+        --muted: #6f675c;
+        --line: rgba(41, 37, 31, .18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          linear-gradient(90deg, rgba(41, 37, 31, .035) 1px, transparent 1px),
+          linear-gradient(0deg, rgba(41, 37, 31, .025) 1px, transparent 1px),
+          var(--paper);
+        background-size: 32px 32px;
+        font-family: ui-serif, "Songti TC", "Noto Serif TC", Georgia, serif;
+        line-height: 1.7;
+      }
+
+      main {
+        width: min(760px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 72px 0;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(34px, 7vw, 72px);
+        line-height: 1.05;
+        font-weight: 650;
+      }
+
+      .intro {
+        margin: 0 0 34px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .list {
+        display: grid;
+        gap: 14px;
+      }
+
+      a {
+        display: block;
+        padding: 18px 20px;
+        color: inherit;
+        text-decoration: none;
+        border: 1px solid var(--line);
+        background: rgba(255, 252, 244, .42);
+      }
+
+      a:hover {
+        background: rgba(255, 252, 244, .7);
+      }
+
+      strong {
+        display: block;
+        font-size: 20px;
+      }
+
+      span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
   </head>
   <body>
-    <p><a href="./0707_MU/">前往 0707_MU 報告</a></p>
+    <main>
+      <h1>投資研究文章索引</h1>
+      <p class="intro">選擇要開啟的研究頁面。</p>
+
+      <div class="list">
+        <a href="./0707_MU/">
+          <strong>0707_MU</strong>
+          <span>AI 基建 / 美光相關研究</span>
+        </a>
+        <a href="./0708_Qualcomm/Qualcomm-wabisabi-20260708.html">
+          <strong>0708_Qualcomm</strong>
+          <span>Qualcomm QCOM 侘寂風研究報告</span>
+        </a>
+      </div>
+    </main>
   </body>
 </html>
