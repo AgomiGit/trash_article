@@ -1,0 +1,1716 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>半導體 ETF 比較研究｜SOXX、SMH、00830.TW</title>
+    <style>
+:root {
+  --paper: #f0eadc;
+  --paper-warm: #e3d7c2;
+  --paper-cool: #e8ece3;
+  --rice: #fbf7ed;
+  --ink: #26231f;
+  --ink-soft: #4d463d;
+  --muted: #756b5d;
+  --line: #c2b398;
+  --line-strong: #9b8a71;
+  --moss: #66745c;
+  --moss-deep: #3f533f;
+  --clay: #a55f48;
+  --clay-deep: #713c31;
+  --indigo: #354957;
+  --ash: #788079;
+  --gold: #ad8446;
+  --charcoal: #1f211d;
+  --white: #fffdf6;
+  --shadow: 0 18px 48px rgba(43, 34, 22, 0.13);
+  --serif: "Songti TC", "Songti SC", "Noto Serif CJK TC", "Noto Serif CJK SC", Georgia, serif;
+  --sans: Inter, "PingFang TC", "PingFang SC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  --mono: "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 8%, rgba(165, 95, 72, 0.13), transparent 24rem),
+    radial-gradient(circle at 80% 5%, rgba(102, 116, 92, 0.16), transparent 25rem),
+    linear-gradient(120deg, var(--paper) 0%, var(--paper-cool) 48%, #ded3bf 100%);
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.36;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(90deg, rgba(38, 35, 31, 0.025) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(6deg, transparent 0 17px, rgba(117, 107, 93, 0.03) 17px 18px);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: var(--indigo);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--clay-deep);
+}
+
+#grain-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--moss), var(--gold), var(--clay));
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  position: relative;
+  min-height: min(780px, 92vh);
+  padding: 32px clamp(18px, 4vw, 56px) 42px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(155, 138, 113, 0.62);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: clamp(18px, 4vw, 56px);
+  right: clamp(18px, 4vw, 56px);
+  bottom: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(113, 60, 49, 0.45), rgba(63, 83, 63, 0.45), transparent);
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 1220px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.topline a {
+  color: inherit;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.72fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  max-width: 1220px;
+  margin: 54px auto 0;
+}
+
+.kicker,
+.eyebrow,
+.small-label,
+.source-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 860px;
+  margin: 14px 0 18px;
+  font-family: var(--serif);
+  font-size: clamp(2.7rem, 8vw, 6.6rem);
+  line-height: 0.98;
+  font-weight: 700;
+}
+
+.hero .lead {
+  max-width: 810px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.7vw, 1.32rem);
+  line-height: 1.9;
+}
+
+.decision-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 820px;
+  margin: 34px 0 0;
+}
+
+.decision-card,
+.fund-card,
+.rank-card,
+.source-card {
+  border: 1px solid rgba(155, 138, 113, 0.72);
+  border-radius: 8px;
+  background: rgba(251, 247, 237, 0.72);
+  box-shadow: 0 12px 34px rgba(43, 34, 22, 0.08);
+}
+
+.decision-card {
+  min-height: 152px;
+  padding: 15px 15px 16px;
+}
+
+.decision-card strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.26rem;
+  line-height: 1.18;
+}
+
+.decision-card span {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
+.decision-card[data-tone="core"] {
+  border-top: 5px solid var(--moss);
+}
+
+.decision-card[data-tone="attack"] {
+  border-top: 5px solid var(--clay);
+}
+
+.decision-card[data-tone="local"] {
+  border-top: 5px solid var(--indigo);
+}
+
+.wafer-stage {
+  position: relative;
+  min-height: 430px;
+}
+
+.wafer-stage canvas {
+  display: block;
+  width: 100%;
+  min-height: 430px;
+  border: 1px solid rgba(155, 138, 113, 0.54);
+  border-radius: 8px 8px 32px 8px;
+  background:
+    linear-gradient(150deg, rgba(251, 247, 237, 0.82), rgba(232, 236, 227, 0.64)),
+    var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.visual-caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 38px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 34px clamp(18px, 4vw, 56px) 72px;
+}
+
+.side-nav {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid rgba(155, 138, 113, 0.66);
+  border-radius: 8px;
+  background: rgba(240, 234, 220, 0.82);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.side-nav h2 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+}
+
+.side-nav a {
+  display: block;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-left: 3px solid transparent;
+  border-radius: 0 6px 6px 0;
+  color: var(--ink-soft);
+  font-size: 0.91rem;
+  text-decoration: none;
+}
+
+.side-nav a:hover,
+.side-nav a.active {
+  border-left-color: var(--moss-deep);
+  background: rgba(251, 247, 237, 0.68);
+  color: var(--ink);
+}
+
+.report-main {
+  min-width: 0;
+}
+
+.report-section {
+  scroll-margin-top: 24px;
+  padding: clamp(34px, 6vw, 58px) 0;
+  border-bottom: 1px solid rgba(155, 138, 113, 0.48);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(260px, 0.42fr);
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 26px;
+}
+
+.section-head h2 {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  line-height: 1.05;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.prose {
+  max-width: 920px;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.92;
+}
+
+.prose p {
+  margin: 0 0 16px;
+}
+
+.prose strong {
+  color: var(--ink);
+}
+
+.callout {
+  margin: 24px 0;
+  padding: 18px 20px;
+  border-left: 5px solid var(--clay);
+  background: rgba(251, 247, 237, 0.64);
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+
+.callout strong {
+  color: var(--ink);
+}
+
+.fund-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fund-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.fund-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+}
+
+.fund-meta {
+  min-height: 72px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+.metric-list {
+  display: grid;
+  gap: 8px;
+}
+
+.metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 31px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(155, 138, 113, 0.38);
+}
+
+.metric span:first-child {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.metric span:last-child {
+  color: var(--ink);
+  font-weight: 700;
+  text-align: right;
+}
+
+.view-control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+
+.view-control button,
+.toggle-chip {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 14px;
+  color: var(--ink-soft);
+  background: rgba(251, 247, 237, 0.66);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.view-control button:hover,
+.toggle-chip:hover {
+  border-color: var(--moss);
+  color: var(--ink);
+}
+
+.view-control button.active,
+.toggle-chip.active {
+  border-color: var(--moss-deep);
+  background: var(--moss);
+  color: var(--white);
+}
+
+.recommendation {
+  display: grid;
+  grid-template-columns: 0.28fr minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  margin: 0 0 24px;
+  border: 1px solid rgba(155, 138, 113, 0.66);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(251, 247, 237, 0.58);
+}
+
+.recommendation .ticker {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  padding: 18px;
+  color: var(--white);
+  background: var(--indigo);
+  font-family: var(--mono);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+}
+
+.recommendation .text {
+  padding: 18px 18px 18px 0;
+}
+
+.recommendation h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+}
+
+.recommendation p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.data-table-wrap {
+  overflow: auto;
+  border: 1px solid rgba(155, 138, 113, 0.62);
+  border-radius: 8px;
+  background: rgba(251, 247, 237, 0.68);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+caption {
+  padding: 12px 14px;
+  color: var(--muted);
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(155, 138, 113, 0.36);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--ink);
+  background: rgba(227, 215, 194, 0.64);
+  font-size: 0.85rem;
+}
+
+td {
+  color: var(--ink-soft);
+  font-size: 0.91rem;
+  line-height: 1.56;
+}
+
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.45fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.chart-panel {
+  padding: 18px;
+  border: 1px solid rgba(155, 138, 113, 0.62);
+  border-radius: 8px;
+  background: rgba(251, 247, 237, 0.66);
+}
+
+.chart-panel h3 {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 64px;
+  gap: 12px;
+  align-items: center;
+  min-height: 38px;
+  margin: 11px 0;
+}
+
+.bar-label {
+  color: var(--ink);
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.bar-track {
+  height: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(155, 138, 113, 0.42);
+  border-radius: 999px;
+  background: rgba(227, 215, 194, 0.62);
+}
+
+.bar-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 700ms ease;
+}
+
+.bar-value {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.argument-panel {
+  padding: 18px 20px;
+  border-top: 5px solid var(--moss);
+  border-radius: 8px;
+  background: rgba(251, 247, 237, 0.68);
+  box-shadow: 0 12px 34px rgba(43, 34, 22, 0.07);
+}
+
+.argument-panel.bear {
+  border-top-color: var(--clay);
+}
+
+.argument-panel h3 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 1.58rem;
+}
+
+.argument-panel ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.argument-panel li {
+  margin: 8px 0;
+}
+
+.heatmap {
+  display: grid;
+  gap: 10px;
+}
+
+.heat-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.9fr) repeat(3, minmax(80px, 0.34fr)) minmax(240px, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.heat-cell {
+  min-height: 48px;
+  padding: 10px 11px;
+  border: 1px solid rgba(155, 138, 113, 0.48);
+  border-radius: 6px;
+  background: rgba(251, 247, 237, 0.56);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.heat-head {
+  color: var(--ink);
+  background: rgba(227, 215, 194, 0.78);
+  font-weight: 700;
+}
+
+.level {
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  font-weight: 700;
+}
+
+.level.very-high {
+  background: var(--clay);
+}
+
+.level.high {
+  background: var(--moss);
+}
+
+.level.mid-high {
+  background: var(--indigo);
+}
+
+.level.mid {
+  background: var(--ash);
+}
+
+.level.low {
+  background: #9a927f;
+}
+
+.rank-grid,
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rank-card,
+.source-card {
+  padding: 18px;
+}
+
+.rank-card .rank {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--charcoal);
+  font-family: var(--mono);
+  font-weight: 800;
+}
+
+.rank-card h3,
+.source-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+}
+
+.rank-card p,
+.source-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.72;
+}
+
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.source-links a {
+  min-height: 38px;
+  padding: 9px 12px;
+  border: 1px solid rgba(155, 138, 113, 0.58);
+  border-radius: 999px;
+  background: rgba(251, 247, 237, 0.62);
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.source-links a:hover {
+  border-color: var(--moss);
+  color: var(--ink);
+}
+
+.tracking-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.tracking-list div {
+  min-height: 124px;
+  padding: 14px;
+  border: 1px solid rgba(155, 138, 113, 0.56);
+  border-radius: 8px;
+  background: rgba(251, 247, 237, 0.58);
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.tracking-list strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-family: var(--mono);
+}
+
+.footer-note {
+  padding: 34px clamp(18px, 4vw, 56px) 52px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.is-hidden {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .hero-content,
+  .section-head,
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wafer-stage {
+    min-height: 340px;
+  }
+
+  .wafer-stage canvas {
+    min-height: 340px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-nav {
+    position: relative;
+    top: auto;
+    max-height: none;
+  }
+
+  .side-nav nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .tracking-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .hero {
+    min-height: auto;
+    padding-top: 22px;
+  }
+
+  .topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .decision-strip,
+  .fund-grid,
+  .two-column,
+  .rank-grid,
+  .source-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendation {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendation .text {
+    padding: 0 18px 18px;
+  }
+
+  .heatmap {
+    overflow: auto;
+  }
+
+  .heat-row {
+    min-width: 760px;
+  }
+
+  .tracking-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <canvas id="grain-canvas" aria-hidden="true"></canvas>
+    <div class="progress" id="progress"></div>
+
+    <div class="page-shell">
+      <header class="hero" id="top">
+        <div class="topline">
+          <span>資料截止日：2026-07-09（台北時間）</span>
+          <a href="../">返回索引</a>
+        </div>
+
+        <div class="hero-content">
+          <div>
+            <p class="kicker">SOXX / SMH / 00830.TW</p>
+            <h1>半導體 ETF 比較研究</h1>
+            <p class="lead">在 AI 算力熱潮、半導體週期與台灣投資人交易便利性之間，三檔 ETF 的差異不在「是不是半導體」，而在集中度、追蹤口徑、費用摩擦與你願意承擔哪一種波動。</p>
+
+            <div class="decision-strip" aria-label="核心結論">
+              <div class="decision-card" data-tone="core">
+                <strong>長期核心：SOXX</strong>
+                <span>費用低、分散度優於 SMH，較不被 NVIDIA 單一公司主導。</span>
+              </div>
+              <div class="decision-card" data-tone="attack">
+                <strong>AI 進攻：SMH</strong>
+                <span>NVIDIA、TSMC、ASML 權重高，AI 算力 beta 最大，回撤也最集中。</span>
+              </div>
+              <div class="decision-card" data-tone="local">
+                <strong>台幣便利：00830.TW</strong>
+                <span>台股帳戶直接買賣，行政成本低，但總費用與折溢價摩擦較高。</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="wafer-stage">
+            <canvas id="wafer-canvas" width="640" height="640" aria-label="侘寂風半導體晶圓抽象圖"></canvas>
+            <figcaption class="visual-caption">
+              <span>imperfect wafer map</span>
+              <span>concentration / cycle / convenience</span>
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="side-nav" aria-label="報告目錄">
+          <h2>目錄</h2>
+          <nav id="toc">
+            <a href="#conclusion">一句話結論</a>
+            <a href="#snapshot">三檔快照</a>
+            <a href="#strategy">策略差異</a>
+            <a href="#holdings">持倉集中度</a>
+            <a href="#exposure">產業鏈暴露</a>
+            <a href="#cost">成本與交易</a>
+            <a href="#performance">績效與估值</a>
+            <a href="#taiwan">台灣投資人</a>
+            <a href="#bullbear">Bull / Bear</a>
+            <a href="#decision">最終決策</a>
+            <a href="#sources">資料來源</a>
+          </nav>
+        </aside>
+
+        <main class="report-main">
+          <section class="report-section" id="conclusion">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">A. One Sentence</p>
+                <h2>一句話結論</h2>
+              </div>
+              <p>首選不是「報酬最高」那檔，而是與資金來源、交易帳戶、風險承受力一致的工具。</p>
+            </div>
+            <div class="prose">
+              <p><strong>SOXX</strong> 較適合想要「半導體長期核心配置、又不想被 NVIDIA 單一公司主導」的投資人；<strong>SMH</strong> 較適合看好 AI 算力、願意承擔 NVIDIA/TSMC 集中度的進攻型投資人；<strong>00830.TW</strong> 最適合重視台股帳戶便利性、台幣交易與避免直接持有美股 ETF 行政負擔的台灣投資人。</p>
+              <p>若只能選一檔作長期半導體核心，首選 SOXX；若以 AI 主題進攻，SMH 更純。三檔近一年報酬都已非常高，不建議一次性重倉買入，較合理做法是分批配置或定期定額。</p>
+            </div>
+            <div class="callout">
+              <strong>資料提醒：</strong>市場與 ETF 資料多數截至美東 2026-07-07/07-08，00830.TW 官方市價截至 2026-07-08。不同資料源日期與口徑不完全一致，頁面保留原報告的口徑差異說明。
+            </div>
+          </section>
+
+          <section class="report-section" id="snapshot">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">B. Basic Facts</p>
+                <h2>三檔 ETF 快照</h2>
+              </div>
+              <p>同樣是半導體 ETF，交易地、追蹤指數、費用與行政摩擦完全不同。</p>
+            </div>
+            <div class="fund-grid" id="fund-grid"></div>
+            <div class="data-table-wrap" style="margin-top: 18px;">
+              <table id="basic-table">
+                <caption>基本資料表</caption>
+              </table>
+            </div>
+          </section>
+
+          <section class="report-section" id="strategy">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">C. Index & Method</p>
+                <h2>策略差異</h2>
+              </div>
+              <p>SOXX 更像完整半導體週期籃子；SMH 更願意讓大型贏家累積權重；00830.TW 則把同一類美元底層資產包成台幣交易工具。</p>
+            </div>
+            <div class="view-control" aria-label="切換投資人視角">
+              <button type="button" class="active" data-view="core">長期核心</button>
+              <button type="button" data-view="attack">AI 進攻</button>
+              <button type="button" data-view="local">台灣便利</button>
+            </div>
+            <div class="recommendation" id="recommendation" aria-live="polite"></div>
+            <div class="prose">
+              <p>SOXX 與 00830.TW 都屬於費城半導體/NYSE Semiconductor 家族暴露，核心是美國上市半導體公司，涵蓋設計、記憶體、設備、晶圓代工與部分封測。00830.TW 不是簡單的台灣版 SOXX，因為它有台幣計價、台灣交易時段、較高總費用與折溢價問題。</p>
+              <p>SMH 追蹤 MVIS US Listed Semiconductor 25 Index，偏向大型、流動性高、可含美國上市外國公司。核心差異是讓大型龍頭權重更高，尤其 NVIDIA、TSMC、ASML，因此 AI 算力與先進製程 beta 更強。</p>
+            </div>
+          </section>
+
+          <section class="report-section" id="holdings">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">D. Holdings</p>
+                <h2>持倉與集中度</h2>
+              </div>
+              <p>SMH 是最集中的 AI 算力工具；SOXX 與 00830.TW 較均衡，但仍不是寬基指數。</p>
+            </div>
+            <div class="chart-grid">
+              <div class="chart-panel">
+                <h3>前十大權重合計</h3>
+                <div id="concentration-chart"></div>
+                <p class="source-note">SOXX 60.24%，SMH 69.53%，00830.TW 60.78%。</p>
+              </div>
+              <div class="chart-panel">
+                <h3>AI 鏈關鍵權重</h3>
+                <div id="key-exposure-chart"></div>
+                <p class="source-note">NVIDIA / TSMC / ASML 合計可粗略觀察 AI 算力與先進製程集中度。</p>
+              </div>
+            </div>
+            <div class="data-table-wrap" style="margin-top: 18px;">
+              <table id="holdings-table">
+                <caption>前十大持倉比較</caption>
+              </table>
+            </div>
+          </section>
+
+          <section class="report-section" id="exposure">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">E. Supply Chain</p>
+                <h2>產業鏈暴露</h2>
+              </div>
+              <p>三檔都吃到半導體週期，但吃到的「週期成分」不一樣。</p>
+            </div>
+            <div class="heatmap" id="exposure-heatmap"></div>
+            <div class="callout">
+              誰更偏 AI 算力：<strong>SMH</strong>。誰更偏完整半導體週期：<strong>SOXX</strong>。誰更偏台灣投資人熟悉的台幣交易：<strong>00830.TW</strong>，但底層仍主要是美國上市半導體。
+            </div>
+          </section>
+
+          <section class="report-section" id="cost">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">F-G. Friction</p>
+                <h2>成本與交易品質</h2>
+              </div>
+              <p>長期持有要看顯性費用、買賣價差、折溢價、追蹤差異、匯率與稅務摩擦的總和。</p>
+            </div>
+            <div class="data-table-wrap">
+              <table id="cost-table">
+                <caption>費用、規模、流動性與追蹤品質</caption>
+              </table>
+            </div>
+          </section>
+
+          <section class="report-section" id="performance">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">H-I. Return & Valuation</p>
+                <h2>績效與估值</h2>
+              </div>
+              <p>近年報酬主要受 AI capex、NVIDIA、記憶體與先進製程重估推動；不可線性外推。</p>
+            </div>
+            <div class="data-table-wrap">
+              <table id="performance-table">
+                <caption>歷史績效與風險</caption>
+              </table>
+            </div>
+            <div class="data-table-wrap" style="margin-top: 18px;">
+              <table id="valuation-table">
+                <caption>估值口徑</caption>
+              </table>
+            </div>
+            <div class="callout">
+              估值結論：<strong>偏貴，不宜簡化成泡沫。</strong>若 NVIDIA / AI 資本支出降溫，受傷排序大致是 SMH 最大，00830.TW 次之，SOXX 相對較小。
+            </div>
+          </section>
+
+          <section class="report-section" id="taiwan">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">J. Taiwan Lens</p>
+                <h2>台灣投資人專章</h2>
+              </div>
+              <p>台幣計價降低的是操作摩擦，不是底層美元資產與半導體週期風險。</p>
+            </div>
+            <div class="data-table-wrap">
+              <table id="taiwan-table">
+                <caption>台灣投資人實際差異</caption>
+              </table>
+            </div>
+            <div class="prose" style="margin-top: 18px;">
+              <p>若資金規模不大、主要資產在台股帳戶、重視流程簡單，00830.TW 是合理工具。若資金規模大、已有海外券商/稅務安排、重視長期費用與追蹤品質，SOXX/SMH 更有效率。</p>
+              <p>稅務與遺產稅不是本報告可替代專業意見的部分。若持有金額大、家庭資產跨境，SOXX/SMH 的美國 situs 資產與券商繼承程序應事先規劃。</p>
+            </div>
+          </section>
+
+          <section class="report-section" id="bullbear">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">K. Scenario</p>
+                <h2>Bull / Bear 論點</h2>
+              </div>
+              <p>Bull case 最大受益是 SMH；Bear case 風險最大也通常是 SMH。</p>
+            </div>
+            <div class="two-column">
+              <div class="argument-panel">
+                <h3>看多理由</h3>
+                <ol id="bull-list"></ol>
+              </div>
+              <div class="argument-panel bear">
+                <h3>看空理由</h3>
+                <ol id="bear-list"></ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="report-section" id="decision">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">L-M. Decision</p>
+                <h2>最終決策</h2>
+              </div>
+              <p>核心原則：先定主題倉位上限，再決定用哪檔 ETF，不要用 ETF 名義比例低估重疊曝險。</p>
+            </div>
+            <div class="rank-grid" id="rank-grid"></div>
+            <div class="data-table-wrap" style="margin-top: 18px;">
+              <table id="allocation-table">
+                <caption>配置比例範例</caption>
+              </table>
+            </div>
+            <div class="tracking-list" id="tracking-list"></div>
+          </section>
+
+          <section class="report-section" id="sources">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">N. Sources & Confidence</p>
+                <h2>資料來源與信心度</h2>
+              </div>
+              <p>信息豐富度評級：A。主要限制不是資料太少，而是資料日期與口徑不同。</p>
+            </div>
+            <div class="source-grid">
+              <div class="source-card">
+                <h3>高信心</h3>
+                <p>iShares SOXX 官方頁與 Fact Sheet、VanEck SMH 官方頁、國泰投信 00830 官方頁。</p>
+              </div>
+              <div class="source-card">
+                <h3>中信心</h3>
+                <p>MoneyDJ 00830 基本資料、持股、報酬與風險分析；StockAnalysis SOXX / SMH。</p>
+              </div>
+              <div class="source-card">
+                <h3>低信心或推論</h3>
+                <p>Yahoo 舊口徑資料、Forward PE、ROE、盈利增速、稅務與遺產稅提示。</p>
+              </div>
+            </div>
+            <div class="source-links" aria-label="主要來源連結">
+              <a href="https://www.ishares.com/us/products/239705/ishares-semiconductor-etf">iShares SOXX</a>
+              <a href="https://www.ishares.com/us/literature/fact-sheet/soxx-ishares-semiconductor-etf-fund-fact-sheet-en-us.pdf">SOXX Fact Sheet</a>
+              <a href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/overview/">VanEck SMH</a>
+              <a href="https://www.cathaysite.com.tw/ETF/detail/EBO">國泰 00830</a>
+              <a href="https://www.moneydj.com/ETF/X/Basic/Basic0004.xdjhtm?etfid=00830.TW">MoneyDJ 00830</a>
+              <a href="https://stockanalysis.com/etf/soxx/">StockAnalysis SOXX</a>
+              <a href="https://stockanalysis.com/etf/smh/">StockAnalysis SMH</a>
+              <a href="https://www.kiplinger.com/investing/etfs/best-semiconductor-etfs">Kiplinger ETF 比較</a>
+            </div>
+            <div class="data-table-wrap" style="margin-top: 18px;">
+              <table id="audit-table">
+                <caption>程序化抽查記錄</caption>
+              </table>
+            </div>
+            <div class="callout">
+              本研究僅供學習與研究，不構成投資建議。AI 分析置信度高，因資料豐富；實際投資確定性中等偏低，因半導體景氣、AI 資本支出、估值與地緣政治高度不確定。
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer class="footer-note">
+        HTML/CSS/JS 侘寂風呈現版本。內容根據同目錄 Markdown 報告整理，未改寫原始報告。
+      </footer>
+    </div>
+
+    <script>
+const COLORS = {
+  SOXX: "#66745c",
+  SMH: "#a55f48",
+  "00830.TW": "#354957"
+};
+
+const funds = [
+  {
+    ticker: "SOXX",
+    name: "iShares Semiconductor ETF",
+    issuer: "BlackRock / iShares",
+    market: "NASDAQ",
+    currency: "USD",
+    index: "NYSE Semiconductor Index",
+    inception: "2001-07-10",
+    fee: "0.34%",
+    aum: "USD 40.85B（官方，2026-07-07）",
+    liquidity: "30 日均量 11.79M；中位價差 0.04%",
+    distribution: "季配",
+    fit: "長期半導體核心",
+    summary: "分散度優於 SMH，費用低，較適合做長期核心。"
+  },
+  {
+    ticker: "SMH",
+    name: "VanEck Semiconductor ETF",
+    issuer: "VanEck",
+    market: "NASDAQ",
+    currency: "USD",
+    index: "MVIS US Listed Semiconductor 25 Index",
+    inception: "2011-12-20",
+    fee: "0.35%",
+    aum: "USD 69.28B（官方，2026-07-07）",
+    liquidity: "近日日量 9.35M；30 日中位價差 0.02%",
+    distribution: "年配",
+    fit: "AI 算力進攻",
+    summary: "NVIDIA、TSMC、ASML 權重高，AI beta 最大。"
+  },
+  {
+    ticker: "00830.TW",
+    name: "國泰美國費城半導體基金",
+    issuer: "國泰投信",
+    market: "台灣證券交易所",
+    currency: "TWD",
+    index: "美國費城半導體指數",
+    inception: "2019-04-23；上市 2019-05-03",
+    fee: "經理費 0.35%；總管理費用 0.58%",
+    aum: "TWD 68.30B（MoneyDJ，2026-07-06）",
+    liquidity: "9.86M 股；月均 14.09M 股",
+    distribution: "年配",
+    fit: "台股帳戶便利配置",
+    summary: "台幣交易、行政簡單，但費用與折溢價摩擦較高。"
+  }
+];
+
+const basicRows = [
+  ["全名", "iShares Semiconductor ETF", "VanEck Semiconductor ETF", "國泰美國費城半導體基金 / 國泰費城半導體"],
+  ["發行商", "BlackRock / iShares", "VanEck", "國泰投信"],
+  ["上市地", "NASDAQ", "NASDAQ", "台灣證券交易所"],
+  ["計價幣別", "USD", "USD", "TWD"],
+  ["追蹤指數", "NYSE Semiconductor Index", "MVIS US Listed Semiconductor 25 Index", "美國費城半導體指數"],
+  ["成立日期", "2001-07-10", "2011-12-20", "2019-04-23；上市 2019-05-03"],
+  ["費用率", "0.34%", "0.35%", "經理費 0.35%；總管理費用 0.58%"],
+  ["AUM / 規模", "iShares：USD 40.85B；StockAnalysis：USD 36.93B", "VanEck：USD 69.28B；StockAnalysis：USD 65.06B", "MoneyDJ：TWD 68.30B；Yahoo 舊值 TWD 46.53B"],
+  ["配息頻率", "季配", "年配", "年配"],
+  ["台灣投資人直接交易", "需海外券商或複委託", "需海外券商或複委託", "可用台股帳戶直接買"]
+];
+
+const holdings = [
+  [1, "AMD", "8.47%", "NVIDIA", "19.57%", "NVIDIA", "11.79%"],
+  [2, "Micron", "8.03%", "TSMC ADR", "9.54%", "Broadcom", "8.74%"],
+  [3, "NVIDIA", "7.34%", "Broadcom", "5.87%", "Micron", "8.14%"],
+  [4, "Broadcom", "6.63%", "AMD", "5.67%", "Applied Materials", "5.19%"],
+  [5, "Intel", "6.11%", "Micron", "5.23%", "KLA", "4.74%"],
+  [6, "Applied Materials", "5.22%", "ASML", "5.02%", "Marvell", "4.74%"],
+  [7, "Marvell", "4.82%", "Applied Materials", "4.99%", "ASML", "4.56%"],
+  [8, "KLA", "4.81%", "Texas Instruments", "4.65%", "TSMC ADR", "4.35%"],
+  [9, "TSMC ADR", "4.45%", "Intel", "4.56%", "Lam Research", "4.32%"],
+  [10, "Lam Research", "4.36%", "KLA", "4.43%", "AMD", "4.21%"],
+  ["前十大合計", "", "60.24%", "", "69.53%", "", "60.78%"]
+];
+
+const concentration = [
+  ["SOXX", 60.24],
+  ["SMH", 69.53],
+  ["00830.TW", 60.78]
+];
+
+const keyExposure = [
+  ["SOXX", 14.12],
+  ["SMH", 34.13],
+  ["00830.TW", 20.70]
+];
+
+const exposureRows = [
+  ["IC 設計 / Fabless / 類設計龍頭", "high", "very-high", "high", "SMH 因 NVIDIA 權重最高，AI 設計暴露最強。"],
+  ["晶圓代工 / IDM", "mid", "mid-high", "mid", "SMH 的 TSMC + Intel 權重最高。"],
+  ["半導體設備", "mid-high", "mid-high", "mid-high", "AMAT、ASML、KLAC、LRCX 是共同核心。"],
+  ["記憶體", "high", "mid", "high", "SOXX/00830 對 Micron 較高，周期性更明顯。"],
+  ["EDA / IP", "low", "mid", "low", "SMH 有 Cadence、Synopsys、Arm，結構較完整。"],
+  ["封測", "low", "low", "low", "三檔都不是封測 ETF。"],
+  ["其他 / 現金 / 交易工具", "low", "low", "mid", "00830 可用期貨/相關商品管理曝險。"]
+];
+
+const costRows = [
+  ["費用率", "0.34%", "0.35%", "總管理費用 0.58%"],
+  ["AUM", "USD 40.85B（官方）", "USD 69.28B（官方）", "TWD 68.30B"],
+  ["交易量", "30 日均量 11.79M", "近日日量 9.35M；30 日價差 0.02%", "月均 14.09M 股"],
+  ["買賣價差", "30 日中位 0.04%", "30 日中位 0.02%", "無可靠即時值；需看造市與折溢價"],
+  ["折溢價", "0.08%（2026-07-07）", "官方頁未取到即時值", "日折溢價 0.79%、月均 1.25%；口徑不一"],
+  ["追蹤品質", "1 年低於指數約 1.16 個百分點；10 年年化低於約 0.61 個百分點", "1 年低於指數約 0.68 個百分點；10 年年化低於約 0.13 個百分點", "MoneyDJ 追蹤誤差 12.8198；年度差異波動大"]
+];
+
+const performanceRows = [
+  ["1 年報酬", "169.60%（年化/總報酬，2026-06-30）", "136.07%（NAV，2026-06-30）", "157.63%（市價累積，2026-07-03）"],
+  ["3 年", "56.92% 年化", "63.45% 年化", "268.43% 累積，約 54.45% 年化"],
+  ["5 年", "34.50% 年化", "38.86% 年化", "360.45% 累積，約 35.72% 年化"],
+  ["10 年", "36.59% 年化", "38.12% 年化", "N/A"],
+  ["波動率", "3 年標準差 35.15%", "3 年標準差約 30.5%", "年化標準差 44.27%；2025 年標準差 30.80%"],
+  ["壓力測試參考", "2022 年報酬 -35.03%", "未列完整序列", "2022 年市價報酬 -29.55%"]
+];
+
+const valuationRows = [
+  ["Trailing PE", "iShares：71.90；StockAnalysis：59.28", "StockAnalysis：52.06", "未取得可靠 ETF 層級 PE"],
+  ["Forward PE", "MarketWatch/LSEG 曾列約 22.5（2026-04）", "未取得官方口徑", "未取得可靠 ETF 層級 forward PE"],
+  ["PB", "iShares：12.56", "未取得可靠官方值", "未取得可靠值"],
+  ["股息率", "12m trailing yield 0.29%", "12m yield 0.19%", "MoneyDJ 殖利率 10.03% 主要受 2025 配息影響，不宜視為可持續底層股息率"]
+];
+
+const taiwanRows = [
+  ["匯率", "需換美元；報酬以 USD 為主，回台幣時再承擔 USD/TWD", "台幣買賣，但底層仍是美元資產；不等於消除匯率風險"],
+  ["交易時間", "美股時段或複委託", "台股時段，方便定期定額與本地券商管理"],
+  ["折溢價", "美國 ETF 市場接近即時標的市場，價差較窄", "台灣盤中常遇到美股未開盤，折溢價可擴大"],
+  ["稅務/行政", "美股 ETF 配息通常有美國預扣稅；直接持有美國 situs 資產有遺產稅行政風險", "持有台灣基金受益憑證，行政便利；基金層級仍可能承受海外稅負與費用"],
+  ["適合對象", "熟悉美元、海外券商/複委託、願意處理稅務文件", "想用台股帳戶配置、重視方便與本地結算"]
+];
+
+const bullPoints = [
+  "AI 訓練與推論仍在擴張，GPU、ASIC、HBM、先進封裝需求強。",
+  "TSMC 先進製程與 ASML EUV 仍是全球瓶頸。",
+  "記憶體與 HBM 供需改善，Micron 等週期股盈利彈性大。",
+  "邊緣 AI、AI PC、車用與工業半導體提供中期增量。",
+  "地緣政治推動美國、歐洲、日本補貼建廠，拉長設備需求。",
+  "大型龍頭資產負債表強，現金流與定價權高於過去週期。",
+  "半導體含量在各行業提高，長期仍是數位經濟基礎設施。"
+];
+
+const bearPoints = [
+  "AI capex ROI 若不清楚，雲端巨頭可能削減訂單。",
+  "NVIDIA/AI 鏈估值已高，盈利稍不及預期會雙殺。",
+  "記憶體仍是強週期，價格上行後可能引發供給反應。",
+  "美國出口管制、中國替代、台海風險會衝擊 TSMC/ASML/NVIDIA。",
+  "半導體 ETF 集中度高，少數公司帶動大部分報酬。",
+  "利率上升或流動性收縮會壓縮高估值科技股。",
+  "ETF 流入與散戶追高可能放大短期波動。"
+];
+
+const recommendations = {
+  core: {
+    ticker: "SOXX",
+    title: "長期核心半導體 ETF",
+    text: "首選 SOXX。它仍是高波動主題 ETF，但前十大集中度低於 SMH，產業鏈較平衡，也較不被 NVIDIA 單一公司主導。"
+  },
+  attack: {
+    ticker: "SMH",
+    title: "AI / 先進製程進攻工具",
+    text: "首選 SMH。它對 NVIDIA、TSMC、ASML 權重最高，AI 算力 beta 最強；同時也要接受更集中的回撤。"
+  },
+  local: {
+    ticker: "00830.TW",
+    title: "台灣投資人便利配置",
+    text: "首選 00830.TW。它不是成本與追蹤品質最優解，但台幣交易、台股帳戶與行政便利性對小額分批很有價值。"
+  }
+};
+
+const rankItems = [
+  ["1", "SOXX", "最適合作為長期核心半導體 ETF。費用低、流動性強、分散度優於 SMH。"],
+  ["2", "SMH", "最適合作為 AI / 先進製程進攻工具。歷史表現與流動性強，但 NVIDIA 集中度高。"],
+  ["3", "00830.TW", "最適合台灣投資人便利配置，不是成本/追蹤品質最優解。"]
+];
+
+const allocationRows = [
+  ["保守型", "0%-5%", "可不配置；若配置用 SOXX/00830.TW 小比例"],
+  ["穩健型", "5%-10%", "SOXX 70%-100%；台灣便利需求可用 00830.TW 替代"],
+  ["積極型", "10%-15%", "SOXX 核心 + SMH 衛星；或 SMH 作 AI 進攻"],
+  ["已持有大量 QQQ/NVDA/TSM", "半導體 ETF 應更低", "先計算重疊曝險"]
+];
+
+const trackingItems = [
+  ["01", "雲端巨頭 AI capex 與 AI 服務收入能否匹配。"],
+  ["02", "NVIDIA 毛利率、訂單能見度與下一代產品轉換。"],
+  ["03", "TSMC 先進製程產能、CoWoS/先進封裝瓶頸與台海風險。"],
+  ["04", "HBM/DRAM/NAND 價格與供給擴張節奏。"],
+  ["05", "ETF 估值、NVIDIA 權重、USD/TWD 與折溢價變化。"]
+];
+
+const auditRows = [
+  ["SOXX_AUM_USD_B", "iShares 40.85B vs StockAnalysis 36.93B", "偏差 5.03%，採官方 iShares 為主，標註日期差異。"],
+  ["SMH_AUM_USD_B", "VanEck 69.28B vs StockAnalysis 65.06B", "偏差 3.14%，採官方 VanEck 為主。"],
+  ["00830_AUM_TWD_B", "MoneyDJ 68.30B vs Yahoo 46.53B", "偏差 18.96%，Yahoo 為 2026-02 舊資料，採 MoneyDJ 2026-07-06。"],
+  ["前十大權重合計", "SOXX 60.24%、SMH 69.53%、00830.TW 60.78%", "用於集中度判斷。"]
+];
+
+function text(value) {
+  return document.createTextNode(String(value));
+}
+
+function createTable(targetId, headers, rows, numericColumns = []) {
+  const table = document.getElementById(targetId);
+  const caption = table.querySelector("caption");
+  table.replaceChildren();
+  if (caption) table.appendChild(caption);
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  headers.forEach((header, index) => {
+    const th = document.createElement("th");
+    if (numericColumns.includes(index)) th.className = "num";
+    th.appendChild(text(header));
+    headRow.appendChild(th);
+  });
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  rows.forEach((row) => {
+    const tr = document.createElement("tr");
+    row.forEach((cell, index) => {
+      const td = document.createElement("td");
+      if (numericColumns.includes(index)) td.className = "num";
+      td.appendChild(text(cell === "" ? " " : cell));
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+}
+
+function renderFundCards() {
+  const grid = document.getElementById("fund-grid");
+  funds.forEach((fund) => {
+    const card = document.createElement("article");
+    card.className = "fund-card";
+    card.style.borderTop = `5px solid ${COLORS[fund.ticker]}`;
+    card.innerHTML = `
+      <div>
+        <p class="small-label">${fund.fit}</p>
+        <h3>${fund.ticker}</h3>
+      </div>
+      <div class="fund-meta">${fund.name}<br>${fund.issuer} · ${fund.market} · ${fund.currency}</div>
+      <div class="metric-list">
+        <div class="metric"><span>費用</span><span>${fund.fee}</span></div>
+        <div class="metric"><span>規模</span><span>${fund.aum}</span></div>
+        <div class="metric"><span>交易</span><span>${fund.liquidity}</span></div>
+        <div class="metric"><span>配息</span><span>${fund.distribution}</span></div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderBars(targetId, rows, maxValue) {
+  const root = document.getElementById(targetId);
+  rows.forEach(([label, value]) => {
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    row.innerHTML = `
+      <span class="bar-label">${label}</span>
+      <span class="bar-track"><span class="bar-fill" style="background:${COLORS[label]};"></span></span>
+      <span class="bar-value">${value.toFixed(2)}%</span>
+    `;
+    root.appendChild(row);
+    requestAnimationFrame(() => {
+      row.querySelector(".bar-fill").style.width = `${Math.min(100, (value / maxValue) * 100)}%`;
+    });
+  });
+}
+
+function renderHeatmap() {
+  const labels = { "very-high": "很高", high: "高", "mid-high": "中高", mid: "中", low: "低" };
+  const root = document.getElementById("exposure-heatmap");
+  const head = document.createElement("div");
+  head.className = "heat-row";
+  ["產業鏈", "SOXX", "SMH", "00830.TW", "判斷"].forEach((item) => {
+    const cell = document.createElement("div");
+    cell.className = "heat-cell heat-head";
+    cell.appendChild(text(item));
+    head.appendChild(cell);
+  });
+  root.appendChild(head);
+  exposureRows.forEach(([name, soxx, smh, tw, note]) => {
+    const row = document.createElement("div");
+    row.className = "heat-row";
+    [name, soxx, smh, tw, note].forEach((item, index) => {
+      const cell = document.createElement("div");
+      cell.className = "heat-cell";
+      if (index > 0 && index < 4) {
+        cell.classList.add("level", item);
+        cell.appendChild(text(labels[item]));
+      } else {
+        cell.appendChild(text(item));
+      }
+      row.appendChild(cell);
+    });
+    root.appendChild(row);
+  });
+}
+
+function renderRecommendation(view) {
+  const data = recommendations[view];
+  const root = document.getElementById("recommendation");
+  root.innerHTML = `
+    <div class="ticker" style="background:${COLORS[data.ticker]};">${data.ticker}</div>
+    <div class="text">
+      <h3>${data.title}</h3>
+      <p>${data.text}</p>
+    </div>
+  `;
+}
+
+function renderLists() {
+  const bull = document.getElementById("bull-list");
+  const bear = document.getElementById("bear-list");
+  bullPoints.forEach((point) => {
+    const li = document.createElement("li");
+    li.appendChild(text(point));
+    bull.appendChild(li);
+  });
+  bearPoints.forEach((point) => {
+    const li = document.createElement("li");
+    li.appendChild(text(point));
+    bear.appendChild(li);
+  });
+}
+
+function renderRankAndTracking() {
+  const rankGrid = document.getElementById("rank-grid");
+  rankItems.forEach(([rank, ticker, body]) => {
+    const card = document.createElement("article");
+    card.className = "rank-card";
+    card.style.borderTop = `5px solid ${COLORS[ticker]}`;
+    card.innerHTML = `<span class="rank">${rank}</span><h3>${ticker}</h3><p>${body}</p>`;
+    rankGrid.appendChild(card);
+  });
+
+  const tracking = document.getElementById("tracking-list");
+  trackingItems.forEach(([num, body]) => {
+    const item = document.createElement("div");
+    item.innerHTML = `<strong>${num}</strong>${body}`;
+    tracking.appendChild(item);
+  });
+}
+
+function setupViewControl() {
+  document.querySelectorAll("[data-view]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-view]").forEach((node) => node.classList.remove("active"));
+      button.classList.add("active");
+      renderRecommendation(button.dataset.view);
+    });
+  });
+}
+
+function setupNavAndProgress() {
+  const progress = document.getElementById("progress");
+  const links = Array.from(document.querySelectorAll("#toc a"));
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+
+  window.addEventListener("scroll", () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    progress.style.width = `${pct}%`;
+  }, { passive: true });
+
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    links.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+    });
+  }, { rootMargin: "-18% 0px -68% 0px", threshold: [0.08, 0.2, 0.45] });
+
+  sections.forEach((section) => observer.observe(section));
+}
+
+function drawGrain() {
+  const canvas = document.getElementById("grain-canvas");
+  const ctx = canvas.getContext("2d");
+  const ratio = window.devicePixelRatio || 1;
+  const width = Math.floor(window.innerWidth * ratio);
+  const height = Math.floor(window.innerHeight * ratio);
+  canvas.width = width;
+  canvas.height = height;
+  ctx.clearRect(0, 0, width, height);
+  const image = ctx.createImageData(width, height);
+  for (let i = 0; i < image.data.length; i += 4) {
+    const shade = 190 + Math.random() * 48;
+    image.data[i] = shade;
+    image.data[i + 1] = shade * 0.96;
+    image.data[i + 2] = shade * 0.86;
+    image.data[i + 3] = Math.random() * 32;
+  }
+  ctx.putImageData(image, 0, 0);
+}
+
+function roundedRect(ctx, x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + width - r, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+  ctx.lineTo(x + width, y + height - r);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+  ctx.lineTo(x + r, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+}
+
+function drawWafer() {
+  const canvas = document.getElementById("wafer-canvas");
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = rect.width;
+  const h = rect.height;
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.fillStyle = "rgba(251, 247, 237, 0.72)";
+  ctx.fillRect(0, 0, w, h);
+
+  const cx = w * 0.54;
+  const cy = h * 0.48;
+  const r = Math.min(w, h) * 0.34;
+  const chips = [
+    { x: -0.42, y: -0.2, size: 0.24, color: "rgba(102,116,92,0.82)", label: "SOXX" },
+    { x: 0.05, y: -0.38, size: 0.34, color: "rgba(165,95,72,0.84)", label: "SMH" },
+    { x: 0.28, y: 0.22, size: 0.26, color: "rgba(53,73,87,0.84)", label: "00830" },
+    { x: -0.13, y: 0.35, size: 0.18, color: "rgba(173,132,70,0.66)", label: "AI" }
+  ];
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-0.11);
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.clip();
+
+  ctx.fillStyle = "rgba(227,215,194,0.78)";
+  ctx.fillRect(-r, -r, r * 2, r * 2);
+
+  for (let x = -r; x <= r; x += r / 5.6) {
+    ctx.beginPath();
+    ctx.moveTo(x, -r);
+    ctx.lineTo(x + r * 0.18, r);
+    ctx.strokeStyle = "rgba(38,35,31,0.12)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  for (let y = -r; y <= r; y += r / 5.2) {
+    ctx.beginPath();
+    ctx.moveTo(-r, y);
+    ctx.lineTo(r, y + r * 0.1);
+    ctx.strokeStyle = "rgba(38,35,31,0.1)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  chips.forEach((chip) => {
+    const size = r * chip.size;
+    const x = r * chip.x;
+    const y = r * chip.y;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(chip.x * 0.18);
+    ctx.fillStyle = chip.color;
+    ctx.strokeStyle = "rgba(38,35,31,0.34)";
+    ctx.lineWidth = 1.3;
+    roundedRect(ctx, -size, -size * 0.62, size * 2, size * 1.24, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255,253,246,0.92)";
+    ctx.font = `700 ${Math.max(12, size * 0.34)}px ${getComputedStyle(document.body).fontFamily}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(chip.label, 0, 0);
+    ctx.restore();
+  });
+
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(38,35,31,0.22)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx + r * 0.65, cy - r * 0.64, r * 0.42, 0.2, 1.8);
+  ctx.strokeStyle = "rgba(113,60,49,0.36)";
+  ctx.lineWidth = 12;
+  ctx.lineCap = "round";
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(38,35,31,0.62)";
+  ctx.font = `600 13px ${getComputedStyle(document.body).fontFamily}`;
+  ctx.fillText("NVIDIA concentration", Math.max(20, w * 0.08), h * 0.18);
+  ctx.fillText("cost + spread + tracking error", Math.max(20, w * 0.08), h * 0.24);
+}
+
+function renderAll() {
+  renderFundCards();
+  createTable("basic-table", ["項目", "SOXX", "SMH", "00830.TW"], basicRows);
+  renderRecommendation("core");
+  renderBars("concentration-chart", concentration, 75);
+  renderBars("key-exposure-chart", keyExposure, 36);
+  createTable("holdings-table", ["排名", "SOXX 前十大", "權重", "SMH 前十大", "權重", "00830.TW 前十大", "權重"], holdings, [2, 4, 6]);
+  renderHeatmap();
+  createTable("cost-table", ["項目", "SOXX", "SMH", "00830.TW"], costRows);
+  createTable("performance-table", ["指標", "SOXX", "SMH", "00830.TW"], performanceRows);
+  createTable("valuation-table", ["指標", "SOXX", "SMH", "00830.TW"], valuationRows);
+  createTable("taiwan-table", ["面向", "買 SOXX / SMH", "買 00830.TW"], taiwanRows);
+  renderLists();
+  renderRankAndTracking();
+  createTable("allocation-table", ["投資人", "半導體 ETF 上限", "工具建議"], allocationRows);
+  createTable("audit-table", ["抽查項", "交叉來源", "處理"], auditRows);
+  setupViewControl();
+  setupNavAndProgress();
+  drawGrain();
+  drawWafer();
+}
+
+window.addEventListener("resize", () => {
+  drawGrain();
+  drawWafer();
+});
+
+renderAll();
+    </script>
+  </body>
+</html>
