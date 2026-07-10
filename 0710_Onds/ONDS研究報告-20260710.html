@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ONDS 31天內 Cash-Secured Put 研究報告">
+    <title>ONDS｜31 天內 Cash-Secured Put 研究</title>
+    <style>
+      :root {
+        --paper: #e9e1d1;
+        --paper-light: #f6f1e7;
+        --paper-deep: #d8cfbe;
+        --ink: #282a24;
+        --muted: #6e7067;
+        --moss: #596456;
+        --moss-pale: #dfe5d8;
+        --rust: #a35e42;
+        --line: #b8ae9b;
+        --shadow: rgba(55, 48, 35, .13);
+        --serif: Iowan Old Style, Palatino, "Noto Serif TC", "Songti TC", serif;
+        --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 18% 13%, rgba(255,255,255,.48), transparent 30%),
+          radial-gradient(circle at 80% 72%, rgba(145,126,96,.13), transparent 27%),
+          repeating-linear-gradient(0deg, rgba(77,68,50,.022) 0 1px, transparent 1px 5px),
+          var(--paper);
+        font-family: var(--sans);
+        line-height: 1.65;
+      }
+      a { color: inherit; }
+      button, input { font: inherit; }
+
+      .page {
+        width: min(1320px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 72px;
+      }
+      .rule { height: 1px; background: var(--line); opacity: .8; }
+      .eyebrow, .kicker, .note-label {
+        margin: 0;
+        font-size: .72rem;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--moss);
+        font-weight: 750;
+      }
+      .masthead {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: end;
+        padding: 26px 0 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.025em; }
+      h1 { margin: 10px 0 4px; max-width: 800px; font-size: clamp(2.45rem, 6vw, 5.6rem); line-height: .96; }
+      .subtitle { max-width: 710px; margin: 14px 0 0; color: var(--muted); font-size: 1.05rem; }
+      .stamp {
+        align-self: start;
+        min-width: 144px;
+        padding: 12px 15px;
+        color: var(--rust);
+        border: 1px solid currentColor;
+        border-radius: 58% 44% 54% 46% / 47% 56% 44% 53%;
+        transform: rotate(3deg);
+        text-align: center;
+        font-family: var(--serif);
+        font-size: .86rem;
+        line-height: 1.25;
+      }
+      .stamp span { display: block; margin-top: 3px; color: var(--muted); font: 700 .64rem var(--sans); letter-spacing: .08em; }
+
+      .topnav {
+        position: sticky; top: 0; z-index: 8;
+        display: flex; gap: 3px; overflow: auto;
+        padding: 10px 0; background: color-mix(in srgb, var(--paper) 94%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(184,174,155,.65);
+      }
+      .topnav a { flex: 0 0 auto; padding: 7px 10px; border-radius: 999px; text-decoration: none; font-size: .8rem; color: var(--muted); }
+      .topnav a:hover, .topnav a.active { color: var(--paper-light); background: var(--moss); }
+
+      .hero { display: grid; grid-template-columns: 1.35fr .9fr; gap: 22px; padding: 36px 0; }
+      .verdict {
+        position: relative; min-height: 350px; overflow: hidden;
+        padding: clamp(24px, 4vw, 48px); border: 1px solid rgba(89,100,86,.6);
+        background: linear-gradient(135deg, #e7eadf, #d8ded2);
+        box-shadow: 10px 13px 0 rgba(89,100,86,.09);
+      }
+      .verdict::after { content: ""; position: absolute; width: 230px; height: 230px; right: -68px; bottom: -85px; border: 1px solid rgba(89,100,86,.32); border-radius: 48% 52% 42% 58%; transform: rotate(24deg); }
+      .verdict h2 { margin: 10px 0 14px; max-width: 670px; font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.12; }
+      .verdict p:not(.eyebrow) { position: relative; z-index: 1; max-width: 660px; margin: 0; color: #485044; }
+      .tagrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+      .tag { padding: 5px 9px; border: 1px solid rgba(89,100,86,.5); border-radius: 999px; color: #40503e; font-size: .78rem; font-weight: 700; }
+      .field-card {
+        position: relative; overflow: hidden; padding: 27px; color: var(--paper-light);
+        background: #30352e; box-shadow: 10px 13px 0 rgba(45,43,34,.12);
+      }
+      .field-card::before { content:""; position:absolute; inset:-90px -80px auto auto; width:260px; height:260px; border:1px solid rgba(246,241,231,.18); border-radius:55% 45% 62% 38%; }
+      .field-card .eyebrow { color: #bcc8b7; }
+      .field-card h3 { margin: 10px 0 22px; font-size: 1.55rem; line-height: 1.15; }
+      .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .price-cell { padding: 12px 0; border-top: 1px solid rgba(246,241,231,.23); }
+      .price-cell span { display:block; font-size:.72rem; color:#cdd4c8; }
+      .price-cell strong { display:block; margin-top:3px; font: 600 1.42rem var(--serif); }
+      .price-cell strong.warn { color:#e6aa8a; }
+      .field-foot { position:relative; z-index:1; margin:22px 0 0; color:#cbd2c4; font-size:.83rem; }
+
+      .evidence { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 10px 0 44px; background: var(--line); border: 1px solid var(--line); }
+      .evidence > div { min-height: 118px; padding: 18px; background: var(--paper-light); }
+      .evidence span { display:block; color:var(--muted); font-size:.76rem; }
+      .evidence strong { display:block; margin-top:8px; font: 600 1.52rem var(--serif); line-height:1.05; }
+      .evidence small { display:block; margin-top:5px; font-size:.73rem; color:var(--muted); }
+
+      .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .75fr); gap: 46px; }
+      .section { padding: 32px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+      .section h2 { margin: 6px 0 18px; font-size: clamp(1.65rem, 2.7vw, 2.35rem); line-height: 1.13; }
+      .section-intro { max-width: 760px; margin: 0 0 21px; color: var(--muted); }
+      .callout { margin: 24px 0; padding: 17px 19px 17px 22px; border-left: 3px solid var(--rust); background: rgba(246,241,231,.68); }
+      .callout strong { color: var(--rust); }
+      .aside {
+        position: sticky; top: 66px; align-self: start; margin-top: 32px;
+        padding: 22px; background: rgba(246,241,231,.63); border: 1px solid var(--line);
+      }
+      .aside h3 { margin: 5px 0 15px; font-size: 1.28rem; }
+      .aside dl { margin:0; }
+      .aside dl > div { padding: 11px 0; border-top: 1px solid rgba(184,174,155,.72); }
+      .aside dt { font-size:.73rem; color:var(--muted); }
+      .aside dd { margin: 4px 0 0; font:600 1rem var(--serif); }
+      .aside dd.negative { color:var(--rust); }
+
+      .metric-rail { position:relative; height: 74px; margin: 24px 2px 11px; border-top: 2px solid var(--ink); }
+      .metric-rail::before, .metric-rail::after { content:""; position:absolute; width:1px; height:12px; top:-7px; background:var(--ink); }
+      .metric-rail::before { left:0; } .metric-rail::after { right:0; }
+      .mark { position:absolute; top:-11px; transform:translateX(-50%); text-align:center; }
+      .mark i { display:block; width:13px; height:13px; margin:auto; border-radius:50%; background:var(--moss); box-shadow:0 0 0 4px var(--paper); }
+      .mark b { display:block; margin-top:8px; white-space:nowrap; font-size:.73rem; }
+      .mark em { display:block; color:var(--muted); font-style:normal; font-size:.7rem; }
+      .mark.base i { background:var(--rust); }
+      .rail-legend { display:flex; justify-content:space-between; color:var(--muted); font-size:.72rem; }
+
+      .tool {
+        margin-top: 26px; padding: 25px; border: 1px solid var(--moss); background: var(--moss-pale);
+      }
+      .tool-header { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; }
+      .tool h3 { margin:5px 0 0; font-size:1.45rem; }
+      .tool small { color:#52604f; }
+      .slider-line { margin: 26px 0 16px; }
+      input[type="range"] { width:100%; accent-color:var(--rust); }
+      .slider-meta { display:flex; justify-content:space-between; color:#50604d; font-size:.8rem; }
+      .calc-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:1px; border:1px solid rgba(89,100,86,.35); background:rgba(89,100,86,.35); }
+      .calc-grid div { padding:13px; background:#edf1e7; }
+      .calc-grid span { display:block; color:#5d6858; font-size:.72rem; }
+      .calc-grid b { display:block; margin-top:4px; font:600 1.25rem var(--serif); }
+      .calc-grid b.rust { color:var(--rust); }
+
+      .controls { display:flex; flex-wrap:wrap; gap:7px; margin:16px 0; }
+      .filter { cursor:pointer; padding:6px 10px; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:999px; font-size:.78rem; }
+      .filter.active, .filter:hover { color:var(--paper-light); background:var(--ink); border-color:var(--ink); }
+      .table-wrap { overflow:auto; border:1px solid var(--line); background:var(--paper-light); }
+      table { width:100%; border-collapse:collapse; min-width:710px; font-size:.84rem; }
+      th { text-align:left; padding:11px 12px; background:#ded5c4; color:#56574f; font-size:.69rem; letter-spacing:.08em; text-transform:uppercase; }
+      td { padding:12px; border-top:1px solid #d8cfbe; vertical-align:top; }
+      tr.recommended { background:rgba(223,229,216,.78); }
+      tr.exclude { color:#8a8377; }
+      .pill { display:inline-block; padding:2px 6px; border:1px solid currentColor; border-radius:99px; font-size:.68rem; font-weight:750; }
+      .pill.ok { color:var(--moss); } .pill.warn { color:var(--rust); }
+      .table-note { margin:11px 0 0; color:var(--muted); font-size:.78rem; }
+
+      .risk-list { display:grid; grid-template-columns: repeat(2, 1fr); gap:1px; border:1px solid var(--line); background:var(--line); }
+      .risk { padding:18px; background:var(--paper-light); }
+      .risk b { display:block; font-family:var(--serif); font-size:1.1rem; }
+      .risk span { display:block; margin-top:5px; color:var(--muted); font-size:.84rem; }
+      .risk em { display:inline-block; margin-top:10px; padding:3px 6px; color:var(--rust); border:1px solid rgba(163,94,66,.45); border-radius:99px; font-size:.68rem; font-style:normal; font-weight:750; }
+
+      .action-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+      .action { min-height:188px; padding:20px; border-top:3px solid var(--moss); background:var(--paper-light); box-shadow:4px 5px 0 rgba(71,65,49,.07); }
+      .action.stop { border-top-color:var(--rust); }
+      .action h3 { margin:6px 0 10px; font-size:1.28rem; }
+      .action p { margin:0; color:var(--muted); font-size:.88rem; }
+      .source-list { columns:2; gap:30px; padding-left:18px; color:var(--muted); font-size:.83rem; }
+      .source-list li { margin:0 0 9px; }
+      .source-list a:hover { color:var(--moss); }
+      .footer { margin-top:36px; padding-top:17px; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+      .footer a { color:var(--moss); }
+
+      @media (max-width: 900px) {
+        .hero, .layout { grid-template-columns:1fr; }
+        .aside { position:static; margin-top:0; order:-1; }
+        .evidence { grid-template-columns:repeat(2,1fr); }
+      }
+      @media (max-width: 620px) {
+        .page { width:min(100% - 22px, 1320px); padding-top:12px; }
+        .masthead { grid-template-columns:1fr; }
+        .stamp { display:none; }
+        .hero { padding:22px 0; }
+        .evidence, .calc-grid, .risk-list, .action-grid { grid-template-columns:1fr; }
+        .source-list { columns:1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div>
+          <p class="kicker">AI Berkshire · options field note</p>
+          <h1>ONDS<br>在高 IV 裡，慢一點。</h1>
+          <p class="subtitle">31 天內 Cash-Secured Put 研究｜不是尋找最高權利金，而是選擇被指派後仍能安睡的成本。</p>
+        </div>
+        <div class="stamp">資料截點<span>2026.07.10<br>04:20 ET</span></div>
+      </header>
+
+      <nav class="topnav" aria-label="報告章節">
+        <a class="active" href="#thesis">結論</a>
+        <a href="#chain">期權鏈</a>
+        <a href="#business">生意</a>
+        <a href="#value">估值</a>
+        <a href="#risk">風險</a>
+        <a href="#action">行動</a>
+      </nav>
+
+      <section class="hero" id="thesis">
+        <article class="verdict">
+          <p class="eyebrow">今日結論／不是投資建議</p>
+          <h2>主策略：8/7 $6 put。<br>只有成本低於 $5.85，才符合這份條件式價格帶。</h2>
+          <p>ONDS 是一個真實需求、但仍未驗證有機成長與自由現金流的防務自主系統整合者。$6 strike 的 Delta 看似溫和；真正使它可做的，是有效成本剛好落在估值 base 上緣，且目前到期日避開推估財報窗。</p>
+          <div class="tagrow" aria-label="策略標籤">
+            <span class="tag">28 DTE</span><span class="tag">Delta ≈ 0.145</span><span class="tag">BBO $0.15 × $0.19</span><span class="tag">IV ≈ 95%</span>
+          </div>
+        </article>
+        <aside class="field-card">
+          <p class="eyebrow">三個價格，不可混為一談</p>
+          <h3>市場價格、接股成本、內在價值。</h3>
+          <div class="price-grid">
+            <div class="price-cell"><span>7/9 收盤</span><strong>$7.65</strong></div>
+            <div class="price-cell"><span>8/7 $6P 中間信用</span><strong>$0.17</strong></div>
+            <div class="price-cell"><span>接股成本</span><strong>$5.83</strong></div>
+            <div class="price-cell"><span>Bear value 帶</span><strong class="warn">$2.79–4.14</strong></div>
+          </div>
+          <p class="field-foot">當權利金看起來很豐厚時，先問：市場正替誰定價那個壞結果？</p>
+        </aside>
+      </section>
+
+      <section class="evidence" aria-label="研究摘要">
+        <div><span>市值</span><strong>$4.36B</strong><small>$7.65 × 569.839M 股</small></div>
+        <div><span>3/31 現金＋短投</span><strong>$1.474B</strong><small>尚未扣後續收購對價與 burn</small></div>
+        <div><span>Q1 營業損失</span><strong>-$42.67M</strong><small>GAAP 淨利被非現金項目扭曲</small></div>
+        <div><span>指派後成本</span><strong>$5.83–5.85</strong><small>取決於收取 $0.17–0.15</small></div>
+      </section>
+
+      <div class="layout">
+        <main>
+          <section class="section" id="chain">
+            <p class="eyebrow">01／把鏈條拆開</p>
+            <h2>選的是成本，不是年化率。</h2>
+            <p class="section-intro">以下 BBO、OI 與 volume 是 7/9 EOD 快照；開盤後每一個數字都可能改變。年化欄只用來比較同一時點的資本效率，不是預測報酬。Delta 只是一個風險中性機率代理。</p>
+
+            <div class="tool" aria-label="8月7日6美元賣權試算器">
+              <div class="tool-header"><div><p class="eyebrow">可調試算／8-07 $6P</p><h3>調整你真正收到的權利金</h3></div><small>以 28 DTE、$6 strike<br>不含手續費與利息</small></div>
+              <div class="slider-line"><input id="credit" type="range" min="0.15" max="0.19" value="0.17" step="0.01" aria-label="權利金"></div>
+              <div class="slider-meta"><span>$0.15（最低接受）</span><span id="creditDisplay">目前：$0.17</span><span>$0.19（先掛）</span></div>
+              <div class="calc-grid">
+                <div><span>有效成本</span><b id="breakeven">$5.83</b></div>
+                <div><span>成本緩衝 vs $7.65</span><b id="cushion">23.8%</b></div>
+                <div><span>每張現金擔保</span><b>$600</b></div>
+                <div><span>機械年化</span><b class="rust" id="annual">38.0%</b></div>
+              </div>
+            </div>
+
+            <div class="controls" aria-label="候選表篩選">
+              <button class="filter active" data-filter="all">所有候選</button>
+              <button class="filter" data-filter="consider">可評估</button>
+              <button class="filter" data-filter="exclude">應避開</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>到期 / Strike</th><th>Bid × Ask</th><th>有效成本</th><th>Delta 代理</th><th>OI / Vol.</th><th>策略判讀</th></tr></thead>
+                <tbody id="chainRows">
+                  <tr class="exclude" data-state="exclude"><td>7/17 · $6</td><td>.02 × .05</td><td>$5.965–5.98</td><td>93.5%</td><td>6,381 / 6</td><td><span class="pill warn">放棄</span> 85.7% spread，權利金過薄。</td></tr>
+                  <tr data-state="consider"><td>7/24 · $6</td><td>.04 × .06</td><td>$5.95–5.96</td><td>90.4%</td><td>517 / 43</td><td><span class="pill ok">備選</span> 防守較高，收入也很低。</td></tr>
+                  <tr class="exclude" data-state="exclude"><td>7/31 · $6</td><td>.09 × .19</td><td>$5.86–5.91</td><td>88.1%</td><td>354 / 78</td><td><span class="pill warn">放棄</span> BBO 過寬，不假設可成交於中間價。</td></tr>
+                  <tr data-state="consider"><td>7/31 · $6.5</td><td>.19 × .22</td><td>$6.295–6.31</td><td>80.6%</td><td>482 / 12</td><td><span class="pill warn">偏進取</span> 成本仍高於 base 價值帶。</td></tr>
+                  <tr class="exclude" data-state="exclude"><td>8/7 · $5.5</td><td>.08 × .10</td><td>$5.41–5.42</td><td>90.8%</td><td>18 / 8</td><td><span class="pill warn">流動性差</span> OI 太低，不以低 strike 掩蓋退出風險。</td></tr>
+                  <tr class="recommended" data-state="consider"><td><strong>8/7 · $6</strong></td><td><strong>.15 × .19</strong></td><td><strong>$5.83–5.85</strong></td><td><strong>85.5%</strong></td><td><strong>367 / 2</strong></td><td><span class="pill ok">首選</span> 28 DTE，spread 可接受，暫不跨推估財報。</td></tr>
+                  <tr data-state="consider"><td>8/7 · $6.5</td><td>.28 × .36</td><td>$6.18–6.22</td><td>78.1%</td><td>242 / 45</td><td><span class="pill warn">非核心</span> 權利金高，代價是低一級的緩衝。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">每一列都應以盤中 BBO 重算。零 bid、陳舊 last、極低 OI 或寬 spread，都不是「便宜」而是不可交易的警告。</p>
+          </section>
+
+          <section class="section" id="business">
+            <p class="eyebrow">02／生意與護城河</p>
+            <h2>需求是真實的；可預測性還不是。</h2>
+            <p class="section-intro">ONDS 把 C-UAS、空中 ISR、地面自主系統與任務服務賣給防務、公共安全與關鍵基礎設施客戶。真正的價值不在一架飛行器，而是認證、交付、訓練、資料流程與政府採購關係。</p>
+            <div class="metric-rail" aria-label="估值與股價尺度">
+              <div class="mark base" style="left: 13%"><i></i><b>Bear</b><em>$2.79–4.14</em></div>
+              <div class="mark base" style="left: 48%"><i></i><b>Base</b><em>$4.80–5.85</em></div>
+              <div class="mark" style="left: 83%"><i></i><b>收盤</b><em>$7.65</em></div>
+            </div>
+            <div class="rail-legend"><span>低倍數、整合失敗</span><span>高成長執行已被定價</span></div>
+            <div class="callout"><strong>一句話生意：</strong>一個高需求的防務自主系統 roll-up；護城河有潛力，但現在由併購整合能力決定，而非已驗證的內生 FCF。</div>
+            <div class="risk-list">
+              <article class="risk"><b>切換成本：中</b><span>部署、認證、操作訓練與任務資料會提高替換摩擦。</span><em>仍缺長期續約證據</em></article>
+              <article class="risk"><b>技術／監管：中</b><span>C-UAS 需求與政府認證是門檻，也受權責與出口規範限制。</span><em>部署結果很關鍵</em></article>
+              <article class="risk"><b>規模效應：中</b><span>產品公司可共享營運平台，但規模主要源於收購。</span><em>整合反而可能傷害規模</em></article>
+              <article class="risk"><b>網路效應：低</b><span>目前沒有可量化的使用者越多、護城河越寬證據。</span><em>不要用敘事代替證據</em></article>
+            </div>
+          </section>
+
+          <section class="section" id="value">
+            <p class="eyebrow">03／接股值不值得</p>
+            <h2>PE 看起來不貴，卻不是一個可用的 PE。</h2>
+            <p class="section-intro">Q1 GAAP 淨利包含約 $389.5M 的 warrant liability 公允價值利益；因此 TTM PE 約 17.4× 沒有告訴你經濟盈利。對 ONDS，EV/Sales、淨現金、稀釋股本與整合成果比 PE 更接近問題核心。</p>
+            <div class="action-grid">
+              <article class="action"><p class="note-label">Bear</p><h3>$2.79–4.14</h3><p>$400–525M 收入、2–3× EV/Sales。這才是「指引失準或整合失敗」時需承受的另一端。</p></article>
+              <article class="action"><p class="note-label">Base</p><h3>$4.80–5.85</h3><p>達 $525M 指引、4–5× EV/Sales。$6P 的成本只剛好觸及此帶上緣。</p></article>
+              <article class="action"><p class="note-label">Bull</p><h3>$6.43–8.85</h3><p>整合順利、6–8× EV/Sales。$7.65 已要求市場相信相當多的執行成功。</p></article>
+            </div>
+          </section>
+
+          <section class="section" id="risk">
+            <p class="eyebrow">04／反過來想</p>
+            <h2>最大風險不是負債，而是供給、跳空與敘事折價。</h2>
+            <div class="risk-list">
+              <article class="risk"><b>40M 股可轉售供給</b><span>DZYNE 已於 7/2 交割、7/6 公告；賣方受日量 10% 限制，另有 45M 股六個月轉讓限制，仍是持續 overhang。</span><em>高影響</em></article>
+              <article class="risk"><b>Q2 財報日期未確認</b><span>第三方約估在 8/11；8/7 到期暫時避開，但不能當成絕對保證。</span><em>事件閘門</em></article>
+              <article class="risk"><b>單日 -10% 至 -15%</b><span>這類跳空歷史上已出現；Delta 並不涵蓋流動性惡化時的路徑風險。</span><em>尾端風險</em></article>
+              <article class="risk"><b>併購成長的品質</b><span>收入與 backlog 若主要來自買入，收購價、整合、攤銷與現金用途都會決定每股回報。</span><em>估值風險</em></article>
+            </div>
+          </section>
+
+          <section class="section" id="action">
+            <p class="eyebrow">05／將紀律寫在下單前</p>
+            <h2>一張 CSP，是對 100 股的承諾。</h2>
+            <div class="action-grid">
+              <article class="action"><p class="note-label">開倉</p><h3>只用限價</h3><p>8/7 $6P 先掛 $0.19，接受 $0.17，最低 $0.15。BBO spread 必須仍 ≤$0.05，OI ≥200。</p></article>
+              <article class="action"><p class="note-label">獲利</p><h3>50–60% 就收</h3><p>若以 $0.17 賣出，約 $0.07–0.09 買回。不要為最後幾分錢暴露在 gamma 與事件窗。</p></article>
+              <article class="action stop"><p class="note-label">否決條件</p><h3>不「接飛刀」</h3><p>若向下跳空超過 7%、出現融資／424B7／事故，或官方財報提前到 8/7 前，暫停開倉並重新估價。</p></article>
+            </div>
+          </section>
+
+          <section class="section" id="sources">
+            <p class="eyebrow">資料與限制</p>
+            <h2>可信的是數據時間戳，不是我們對未來的想像。</h2>
+            <ul class="source-list">
+              <li><a href="https://ir.ondas.com/all-sec-filings/content/0001213900-26-057859/ea0290102-10q_ondas.htm" target="_blank" rel="noreferrer">Ondas Q1 2026 10-Q</a></li>
+              <li><a href="https://ir.ondas.com/press-releases/detail/306/ondas-reports-record-first-quarter-2026-financial-results" target="_blank" rel="noreferrer">Ondas Q1 results release</a></li>
+              <li><a href="https://www.sec.gov/Archives/edgar/data/1646188/000121390026075227/ea0296702-8k_ondas.htm" target="_blank" rel="noreferrer">DZYNE acquisition 8-K</a></li>
+              <li><a href="https://stockanalysis.com/stocks/onds/statistics/" target="_blank" rel="noreferrer">StockAnalysis statistics</a></li>
+              <li><a href="https://api.nasdaq.com/api/quote/ONDS/option-chain?assetclass=stocks&limit=5000&fromdate=2026-08-07&todate=2026-08-07&excode=oprac&callput=put&money=all&type=all" target="_blank" rel="noreferrer">Nasdaq 8/7 option chain</a></li>
+              <li><a href="https://optionstrat.com/build/cash-secured-put/ONDS/-.ONDS260807P6" target="_blank" rel="noreferrer">OptionStrat 8/7 $6 CSP</a></li>
+            </ul>
+            <div class="callout"><strong>AI 分析置信度：</strong>財報、股本與現金為高；收市 BBO/OI/成交量與盤中實際成交為中，因未保留可逐筆重播的原始鏈快照；財報日期與完全稀釋股本為中低；sell put 的真實勝率為低至中。報價、Delta、IV 都應在交易前重新驗證。</div>
+          </section>
+        </main>
+
+        <aside class="aside" aria-label="快速風險快照">
+          <p class="eyebrow">安靜的提醒</p>
+          <h3>不要只看 premium。</h3>
+          <dl>
+            <div><dt>真實贏面</dt><dd class="negative">不可由 Delta 保證</dd></div>
+            <div><dt>核心接股帶</dt><dd>$5.81–5.85</dd></div>
+            <div><dt>基本面 base</dt><dd>$4.80–5.85</dd></div>
+            <div><dt>最低可接受信用</dt><dd>$0.15</dd></div>
+            <div><dt>到期日</dt><dd>2026 · 08 · 07</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <p>本頁是研究呈現，不是投資建議。期權涉及重大風險；賣出 cash-secured put 的經濟曝險近似以有效成本持有 100 股。完整文字、交叉驗證與 15% 抽樣稽核請見 <a href="ONDS研究報告-20260710.md">Markdown 報告</a>。</p>
+      </footer>
+    </div>
+    <script>
+      (() => {
+        const credit = document.getElementById('credit');
+        const output = {
+          credit: document.getElementById('creditDisplay'),
+          breakeven: document.getElementById('breakeven'),
+          cushion: document.getElementById('cushion'),
+          annual: document.getElementById('annual')
+        };
+        const redraw = () => {
+          const c = Number(credit.value), strike = 6, spot = 7.65, dte = 28;
+          const cost = strike - c;
+          output.credit.textContent = `目前：$${c.toFixed(2)}`;
+          output.breakeven.textContent = `$${cost.toFixed(2)}`;
+          output.cushion.textContent = `${((spot - cost) / spot * 100).toFixed(1)}%`;
+          output.annual.textContent = `${(c / cost * 365 / dte * 100).toFixed(1)}%`;
+        };
+        credit.addEventListener('input', redraw);
+        redraw();
+
+        document.querySelectorAll('.filter').forEach(button => {
+          button.addEventListener('click', () => {
+            const target = button.dataset.filter;
+            document.querySelectorAll('.filter').forEach(el => el.classList.toggle('active', el === button));
+            document.querySelectorAll('#chainRows tr').forEach(row => {
+              row.hidden = target !== 'all' && row.dataset.state !== target;
+            });
+          });
+        });
+
+        const links = [...document.querySelectorAll('.topnav a')];
+        const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+        const observer = new IntersectionObserver(entries => {
+          const current = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (!current) return;
+          links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current.target.id}`));
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: [0.05, .2, .5] });
+        sections.forEach(section => observer.observe(section));
+      })();
+    </script>
+  </body>
+</html>
