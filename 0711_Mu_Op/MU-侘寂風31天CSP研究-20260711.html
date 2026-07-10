@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Micron Technology（MU）31 天 cash-secured put 與投資研究；OpenBB 雙源選擇權鏈、流動性閘門與風險揭露。">
+  <title>MU｜31 天 CSP 研究</title>
+  <style>
+    :root {
+      --paper: #e7dfd0;
+      --paper-light: #f5f0e6;
+      --paper-dark: #d3c7b4;
+      --ink: #26231f;
+      --muted: #696258;
+      --line: rgba(57, 51, 43, .22);
+      --line-strong: rgba(57, 51, 43, .52);
+      --moss: #66725a;
+      --moss-wash: #dce1d3;
+      --rust: #985a40;
+      --rust-wash: #edddd5;
+      --indigo: #455363;
+      --sand: #aa916d;
+      --shadow: 0 20px 54px rgba(56, 46, 33, .12);
+      --radius: 7px;
+      --serif: ui-serif, "Songti TC", "Noto Serif TC", "Iowan Old Style", Georgia, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 7% 10%, rgba(102,114,90,.18), transparent 26rem),
+        radial-gradient(circle at 92% 32%, rgba(152,90,64,.11), transparent 26rem),
+        linear-gradient(90deg, rgba(38,35,31,.028) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(38,35,31,.024) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, auto, 34px 34px, 34px 34px, auto;
+      font-family: var(--serif);
+      line-height: 1.72;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      opacity: .28;
+      background-image: radial-gradient(rgba(38,35,31,.16) .45px, transparent .65px), radial-gradient(rgba(152,90,64,.12) .35px, transparent .7px);
+      background-size: 8px 8px, 13px 13px;
+      mix-blend-mode: multiply;
+    }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .progress { position: fixed; z-index: 40; left: 0; top: 0; width: 0; height: 3px; background: linear-gradient(90deg, var(--rust), var(--sand), var(--moss), var(--indigo)); }
+    .shell { position: relative; z-index: 1; width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+
+    .hero { min-height: 89vh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(310px, .9fr); align-items: center; gap: 48px; padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+    .seal { display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid var(--line-strong); color: var(--rust); background: rgba(245,240,230,.42); font: 700 28px/1 var(--serif); transform: rotate(-5deg); margin-bottom: 26px; }
+    .eyebrow, .overline { margin: 0 0 12px; font: 700 12px/1.2 var(--sans); letter-spacing: .13em; color: var(--muted); text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 650; }
+    h1 { max-width: 720px; font-size: clamp(3.5rem, 8.3vw, 7.5rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(2rem, 4.4vw, 3.55rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.23rem; }
+    .lead { max-width: 700px; margin: 26px 0 0; color: #3f3a33; font-size: clamp(1.08rem, 1.8vw, 1.35rem); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .button, .nav-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; border: 1px solid var(--line-strong); border-radius: 5px; padding: 9px 14px; color: var(--ink); background: rgba(245,240,230,.6); text-decoration: none; font: 650 13px/1 var(--sans); transition: background .18s, transform .18s; }
+    .button:hover, .nav-link:hover { background: rgba(255,253,247,.84); transform: translateY(-1px); }
+    .button.rust { border-color: rgba(152,90,64,.72); color: #6f3324; }
+    .sheet { min-height: 456px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(245,240,230,.86), rgba(211,199,180,.44)), repeating-linear-gradient(-8deg, rgba(38,35,31,.038) 0 1px, transparent 1px 8px); box-shadow: var(--shadow); overflow: hidden; position: relative; }
+    .sheet::after { content: ""; position: absolute; width: 210px; height: 210px; right: -90px; bottom: -94px; border: 1px solid rgba(152,90,64,.27); transform: rotate(15deg); }
+    .sheet .stamp { display: inline-block; color: var(--rust); border: 1px solid currentColor; padding: 5px 7px; font: 700 11px/1 var(--sans); letter-spacing: .1em; transform: rotate(-2deg); }
+    .verdict { position: relative; z-index: 1; margin: 19px 0 0; font-size: clamp(2rem, 4.6vw, 4.1rem); line-height: .97; letter-spacing: -.055em; }
+    .sheet p { position: relative; z-index: 1; margin: 19px 0 0; color: var(--muted); }
+    .marker { margin-top: 38px; position: relative; z-index: 1; }
+    .track { height: 15px; border: 1px solid var(--line); border-radius: 99px; background: linear-gradient(90deg, var(--moss), #8f8868 48%, var(--sand) 62%, var(--rust) 80%, var(--indigo)); }
+    .current { position: absolute; left: 80%; top: 50%; width: 13px; height: 32px; border: 2px solid var(--ink); border-radius: 50px; background: var(--paper-light); transform: translate(-50%, -50%); box-shadow: 0 4px 12px rgba(38,35,31,.2); }
+    .track-labels { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font: 12px/1.3 var(--sans); }
+
+    .nav { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--line); background: rgba(231,223,208,.88); backdrop-filter: blur(11px); }
+    .nav-inner { width: min(var(--max), calc(100% - 32px)); min-height: 54px; margin: 0 auto; display: flex; align-items: center; gap: 16px; overflow-x: auto; }
+    .nav-brand { margin-right: auto; white-space: nowrap; color: var(--rust); font: 700 13px/1 var(--sans); letter-spacing: .07em; }
+    .nav-link { flex: 0 0 auto; min-height: auto; border: 0; background: transparent; padding: 8px 4px; color: var(--muted); }
+
+    section { padding: 88px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 56px; }
+    .section-head { display: grid; grid-template-columns: 1fr minmax(230px, .7fr); gap: 36px; align-items: end; margin-bottom: 34px; }
+    .section-note { margin: 0; color: var(--muted); font-size: 1rem; }
+    .kicker { color: var(--rust); font: 700 13px/1.3 var(--sans); letter-spacing: .08em; }
+    .note { color: var(--muted); }
+    .quote { margin: 0; padding: 24px 26px; border-left: 3px solid var(--rust); background: rgba(245,240,230,.5); font-size: 1.12rem; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .metric { min-height: 140px; padding: 17px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(245,240,230,.55); box-shadow: 0 11px 25px rgba(56,46,33,.055); }
+    .metric span { display: block; color: var(--muted); font: 700 11px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+    .metric strong { display: block; margin-top: 13px; font-size: clamp(1.45rem, 2.6vw, 2.25rem); line-height: 1.05; letter-spacing: -.04em; }
+    .metric small { display: block; margin-top: 10px; color: var(--muted); font: 12px/1.45 var(--sans); }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(245,240,230,.47); }
+    .card.moss { background: linear-gradient(135deg, rgba(220,225,211,.82), rgba(245,240,230,.4)); }
+    .card.rust { background: linear-gradient(135deg, rgba(237,221,213,.85), rgba(245,240,230,.4)); }
+    .card h3 { margin-bottom: 12px; }
+    .card p { margin: 0; }
+    .card ul { padding-left: 1.2em; margin: 14px 0 0; }
+    .card li + li { margin-top: 8px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(245,240,230,.38); }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; font-size: .92rem; }
+    th, td { padding: 13px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: rgba(211,199,180,.42); color: var(--muted); font: 700 11px/1.35 var(--sans); letter-spacing: .065em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .good { color: #36553b; font-weight: 700; }
+    .caution { color: #874b35; font-weight: 700; }
+    .score { display: inline-flex; align-items: center; min-width: 46px; padding: 3px 7px; border: 1px solid var(--line); border-radius: 50px; font: 700 12px/1 var(--sans); }
+
+    .gates { display: grid; grid-template-columns: repeat(7, minmax(120px, 1fr)); gap: 0; overflow-x: auto; margin-top: 26px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .gate { min-width: 120px; padding: 17px; border-right: 1px solid var(--line); background: rgba(245,240,230,.4); }
+    .gate:last-child { border-right: 0; background: var(--moss-wash); }
+    .gate span { display: block; color: var(--muted); font: 700 11px/1.35 var(--sans); }
+    .gate strong { display: block; margin-top: 7px; font-size: 1.6rem; line-height: 1; }
+
+    .lab { padding: 24px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: linear-gradient(145deg, rgba(245,240,230,.8), rgba(211,199,180,.33)); box-shadow: var(--shadow); }
+    .lab-top { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .lab-top p { max-width: 620px; margin: 8px 0 0; color: var(--muted); }
+    .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 26px 0 22px; }
+    .control { padding: 14px; border: 1px solid var(--line); border-radius: 5px; background: rgba(245,240,230,.57); }
+    .control label { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font: 700 12px/1.3 var(--sans); }
+    .control output { color: var(--ink); }
+    input[type="range"] { width: 100%; accent-color: var(--moss); margin-top: 12px; }
+    .lab-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 22px; align-items: start; }
+    .options-table tbody tr { cursor: pointer; transition: background .15s; }
+    .options-table tbody tr:hover, .options-table tbody tr.active { background: rgba(102,114,90,.14); }
+    .options-table tbody tr.active td:first-child { box-shadow: inset 3px 0 var(--moss); }
+    .ticket { position: sticky; top: 78px; padding: 22px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(245,240,230,.87); }
+    .ticket .contract { margin: 5px 0 0; font: 700 1.35rem/1.25 var(--sans); }
+    .credit-input { display: flex; align-items: center; gap: 10px; margin: 18px 0; padding: 12px; border: 1px solid var(--line); background: rgba(231,223,208,.62); }
+    .credit-input input { width: 92px; padding: 6px; border: 0; border-bottom: 1px solid var(--line-strong); color: var(--ink); background: transparent; font-weight: 700; }
+    .ticket-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .ticket-grid div { padding: 10px 0; border-top: 1px solid var(--line); }
+    .ticket-grid span { display: block; color: var(--muted); font: 700 10px/1.25 var(--sans); letter-spacing: .06em; }
+    .ticket-grid strong { display: block; margin-top: 4px; font: 700 1.08rem/1.1 var(--sans); }
+    canvas { width: 100%; height: 240px; display: block; margin-top: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(245,240,230,.52); }
+    .legend { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 9px; color: var(--muted); font: 12px/1.4 var(--sans); }
+    .legend i { width: 10px; height: 10px; display: inline-block; margin-right: 5px; border-radius: 50%; background: var(--moss); }
+    .legend i.rust-dot { background: var(--rust); }
+    .legend i.ink-dot { background: var(--indigo); }
+
+    .pill-list { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; list-style: none; }
+    .pill-list li { padding: 7px 10px; border: 1px solid var(--line); border-radius: 50px; background: rgba(245,240,230,.45); font: 12px/1.2 var(--sans); }
+    details { border-top: 1px solid var(--line); }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary { padding: 17px 0; cursor: pointer; font: 650 1rem/1.4 var(--sans); }
+    details p, details ul { margin: 0 0 18px; color: var(--muted); }
+    footer { padding: 44px 0 62px; color: var(--muted); font: 13px/1.7 var(--sans); }
+    .source-list { columns: 2; column-gap: 30px; padding-left: 1.2em; }
+    .source-list li { break-inside: avoid; margin-bottom: 8px; }
+    .disclaimer { margin-top: 26px; padding: 19px 21px; border: 1px solid rgba(152,90,64,.45); border-radius: var(--radius); color: #6c3b2a; background: rgba(237,221,213,.66); }
+
+    @media (max-width: 850px) {
+      .hero, .section-head, .lab-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; gap: 32px; padding-top: 44px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .controls { grid-template-columns: 1fr; }
+      .ticket { position: static; }
+      .source-list { columns: 1; }
+    }
+    @media (max-width: 520px) { .shell { width: min(var(--max), calc(100% - 22px)); } .nav-inner { width: min(var(--max), calc(100% - 22px)); } section { padding: 61px 0; } .sheet { min-height: 380px; padding: 23px; } .metrics { gap: 8px; } .metric { min-height: 120px; padding: 13px; } h1 { font-size: 3.5rem; } }
+    @media print { .nav, .progress, .hero-actions, .controls { display: none; } body { background: white; } .hero { min-height: auto; } section { padding: 30px 0; } .ticket { position: static; } }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <main>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <div class="seal">MU</div>
+          <p class="eyebrow">OpenBB × Cboe × yfinance · 2026.07.11</p>
+          <h1>記憶的價格，<br>與留白。</h1>
+          <p class="lead">MU 的 AI 記憶體故事很強，但價格已要求它長期正確。這是一份把基本面、週期風險與 31 天 cash-secured put 放在同一張紙上的研究：不是追求「高勝率」，而是問自己是否真的願意在損益平衡價持有 100 股。</p>
+          <div class="hero-actions">
+            <a class="button rust" href="#options">看價格帶</a>
+            <a class="button" href="#decision">看最終決策</a>
+            <button class="button" type="button" onclick="window.print()">列印／另存 PDF</button>
+          </div>
+        </div>
+        <aside class="sheet" aria-label="研究結論">
+          <span class="stamp">研究結論 · 非交易指令</span>
+          <div class="verdict">股價：<br>觀望<br><small>期權：只作 CSP<br>限價觀察</small></div>
+          <p>若你不能平靜地以約 <strong>$734–$768</strong> 持有 MU 100 股跨越完整的記憶體週期，最好的期權策略是空白。</p>
+          <div class="marker"><div class="track"><span class="current" title="OpenBB Cboe $975.83"></span></div><div class="track-labels"><span>$600 深度緩衝</span><span>現價 $975.83</span><span>高價區</span></div></div>
+        </aside>
+      </header>
+    </div>
+
+    <nav class="nav" aria-label="報告導覽"><div class="nav-inner"><span class="nav-brand">MU / 31D CSP</span><a class="nav-link" href="#snapshot">截點</a><a class="nav-link" href="#options">期權實驗室</a><a class="nav-link" href="#thesis">投資論點</a><a class="nav-link" href="#risk">風險</a><a class="nav-link" href="#decision">決策</a><a class="nav-link" href="#sources">來源</a></div></nav>
+
+    <div class="shell">
+      <section id="snapshot">
+        <div class="section-head"><div><p class="kicker">01 · data cut</p><h2>先承認報價的時間，<br>才談價格的意義。</h2></div><p class="section-note">資料截點為 2026-07-11 07:04 CST；美東為 2026-07-10 19:04 EDT，正常交易已收盤。以下 BBO 是研究輸入，不能當成週末可成交的報價。</p></div>
+        <div class="metrics">
+          <article class="metric"><span>Cboe 標的價</span><strong>$975.83</strong><small>OpenBB 主來源</small></article>
+          <article class="metric"><span>第二來源</span><strong>$978.31</strong><small>yfinance；差 0.13%</small></article>
+          <article class="metric"><span>31 天合約</span><strong>2,144</strong><small>put；8 個到期日</small></article>
+          <article class="metric"><span>嚴格初篩後</span><strong>12</strong><small>非「12 個勝率最高」</small></article>
+        </div>
+        <div class="two-col" style="margin-top:22px">
+          <article class="card moss"><h3>已知事件：財報閘門暫時通過</h3><p>截至資料截點，MU IR 未列出 8/7 前的已確認財報或公司活動；FY26 Q4 約在 9/3 結束，發布日尚未公告。7/21 有每股 $0.15 股利支付；開盤前仍須確認 chain 是否調整。</p></article>
+          <article class="card rust"><h3>不等於低風險</h3><p>7/9 的美國投資／供應鏈承諾剛公告；ASP、出口管制、中國需求與台灣尾端風險可在財報外跳空。約 95%–113% 的 put IV 是風險價格，不是免費收入。</p></article>
+        </div>
+      </section>
+
+      <section id="options">
+        <div class="section-head"><div><p class="kicker">02 · option laboratory</p><h2>把「高勝率」換成<br>可檢驗的條件。</h2></div><p class="section-note">研究只對有效 BBO、夠深 OI、當日有成交、窄價差、合理 Delta 與較長 DTE 的價外 put 排名。可調整下列篩選，但頁面不會把 Delta 當成真實勝率。</p></div>
+        <div class="gates" aria-label="流動性閘門"><div class="gate"><span>1–31 DTE put</span><strong>2,144</strong></div><div class="gate"><span>價外 put</span><strong>1,125</strong></div><div class="gate"><span>有效 BBO</span><strong>853</strong></div><div class="gate"><span>OI ≥ 500 + vol</span><strong>112</strong></div><div class="gate"><span>spread ≤ 15%</span><strong>56</strong></div><div class="gate"><span>DTE ≥ 7</span><strong>23</strong></div><div class="gate"><span>|Δ| 0.08–0.25</span><strong>12</strong></div></div>
+        <div class="lab" style="margin-top:28px">
+          <div class="lab-top"><div><p class="overline">互動價格帶 · 報價為 7/10 美東收盤前後快照</p><h3>嚴格流動性名單</h3><p>本頁刻意把大型股 MU 的 OI 門檻提高到 500。點選任何一列，再輸入你願意下的限價；損益平衡、緩衝與現金擔保會即時重算。</p></div><span class="score" id="matchCount">12 筆</span></div>
+          <div class="controls">
+            <div class="control"><label for="oi">最低 OI <output id="oiOut">500</output></label><input id="oi" type="range" min="100" max="1800" step="100" value="500"></div>
+            <div class="control"><label for="delta">最大 |Delta| <output id="deltaOut">0.25</output></label><input id="delta" type="range" min="0.10" max="0.25" step="0.01" value="0.25"></div>
+            <div class="control"><label for="dte">最低 DTE <output id="dteOut">7</output></label><input id="dte" type="range" min="7" max="20" step="1" value="7"></div>
+          </div>
+          <div class="lab-grid">
+            <div>
+              <div class="table-wrap"><table class="options-table"><thead><tr><th>到期／履約價</th><th>Bid → Mid</th><th>OI / Vol</th><th>Δ</th><th>損益平衡</th><th>緩衝</th><th>價差</th></tr></thead><tbody id="optionRows"></tbody></table></div>
+              <canvas id="cushionChart" aria-label="履約價與損益平衡相對現價的比較圖"></canvas>
+              <div class="legend"><span><i></i>mid 損益平衡</span><span><i class="rust-dot"></i>履約價</span><span><i class="ink-dot"></i>OpenBB 現價 $975.83</span></div>
+            </div>
+            <aside class="ticket" aria-live="polite"><p class="overline">限價單試算 · 非下單</p><p class="contract" id="ticketContract">7/31 · $750 Put</p><div class="credit-input"><label for="credit">你的每股限價</label><input id="credit" type="number" min="0" step="0.05" value="16.00"><span>USD</span></div><div class="ticket-grid"><div><span>有效區間</span><strong id="ticketRange">$15.15–16.00</strong></div><div><span>每口權利金</span><strong id="ticketPremium">$1,600</strong></div><div><span>損益平衡</span><strong id="ticketBreakEven">$734.00</strong></div><div><span>現價緩衝</span><strong id="ticketCushion">24.78%</strong></div><div><span>現金擔保</span><strong id="ticketCash">$75,000</strong></div><div><span>1 − |Delta|</span><strong id="ticketProxy">88.23%</strong></div></div><p class="note" style="margin:17px 0 0;font-size:.88rem">最後一格只是風險中性 proxy；它沒有把跳空、波動率偏態、提前指派、流動性或基本面風險變成「勝率」。</p></aside>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top:22px">
+          <article class="card moss"><h3>保守首選：7/31 $750</h3><p><strong>$15.15 → $16.00</strong>；OI 1,207、Vol 160、Delta -0.1177、mid 損益平衡 $734、緩衝 24.78%。它不是低風險，只是在本截點的「下檔距離 × 流動性 × 價差」組合最平衡。</p></article>
+          <article class="card"><h3>觀察但不放寬規則：8/7 $750</h3><p>$21.00 → $21.50 的價格／緩衝很吸引人，但 OI 360 低於本頁的嚴格 500 門檻。它可通過預設 OI≥100，不代表應被說成高流動性。</p></article>
+        </div>
+      </section>
+
+      <section id="thesis">
+        <div class="section-head"><div><p class="kicker">03 · investment map</p><h2>商業改善，<br>週期沒有消失。</h2></div><p class="section-note">MU 是技術、規模與客戶認證共同築起門檻的週期性寡頭製造商。AI 與 HBM 改善產品組合，但不是把它變成可無限外推毛利率的軟體生意。</p></div>
+        <div class="table-wrap"><table><thead><tr><th>護城河</th><th>評分</th><th>證據</th><th>須被證偽的地方</th></tr></thead><tbody><tr><td>技術／良率／先進封裝</td><td><span class="score">3.5 / 5</span></td><td>HBM4、1-gamma、HBM4E 路線與客戶認證。</td><td>Samsung／SK hynix 的認證、良率與份額並不落後。</td></tr><tr><td>規模／資本門檻</td><td><span class="score">3.0 / 5</span></td><td>自有 fab、EUV 與封裝需要多年資本投入。</td><td>大資本是入場券；同業擴產仍可壓 ASP。</td></tr><tr><td>客戶認證／轉換成本</td><td><span class="score">3.0 / 5</span></td><td>HBM、企業 SSD、車規驗證有黏性。</td><td>傳統 DRAM／NAND 可多供貨，客戶仍有議價權。</td></tr><tr><td>定價權</td><td><span class="score">2.0 / 5</span></td><td>短缺、產品 mix、SCA floor 支撐當前 ASP。</td><td>價格權主要源於稀缺；合約 ceiling 與供給反轉會驗證真相。</td></tr></tbody></table></div>
+        <div class="two-col" style="margin-top:22px"><article class="card moss"><h3>多頭應驗證什麼</h3><ul><li>HBM、RDIMM、eSSD 的需求不只靠訓練，而由推理擴散。</li><li>SCA 的 floor、訂金與履約沒有被重新談判。</li><li>HBM4E 能如期量產，且 MU 份額不被 Samsung／SK 稀釋。</li><li>ASP 以外的 bit 出貨與現金轉換同步改善。</li></ul></article><article class="card rust"><h3>最容易犯的錯</h3><ul><li>把 Q3 約 85% GAAP 毛利率當成永久常態。</li><li>把 take-or-pay 誤讀成沒有上限、沒有客戶風險的收入。</li><li>把短期高 IV 解讀成「賣 put 很安全」。</li><li>以高峰 EPS 的低 forward P/E 代替跨週期估值。</li></ul></article></div>
+      </section>
+
+      <section id="financials">
+        <div class="section-head"><div><p class="kicker">04 · financial reality</p><h2>財務很強，<br>價格仍可能太高。</h2></div><p class="section-note">依 $975.83 重算，TTM P/E 約 22.09x 看似不極端；但 P/FCF 42.46x、P/B 11.04x，且收益與 FCF 均處於強景氣的高檔。</p></div>
+        <div class="metrics"><article class="metric"><span>TTM 營收</span><strong>$90.3B</strong><small>SEC／StockAnalysis 一致</small></article><article class="metric"><span>TTM 淨利</span><strong>$50.5B</strong><small>55.9% 淨利率</small></article><article class="metric"><span>TTM FCF</span><strong>$26.2B</strong><small>扣除 $25.3B Capex</small></article><article class="metric"><span>現金與投資</span><strong>$30.1B</strong><small>帳面債務 $5.7B</small></article></div>
+        <div class="table-wrap" style="margin-top:22px"><table><thead><tr><th>GAAP（$B）</th><th>FY23</th><th>FY24</th><th>FY25</th><th>TTM FY26 Q3</th></tr></thead><tbody><tr><td>營收</td><td>15.540</td><td>25.111</td><td>37.378</td><td>90.274</td></tr><tr><td>毛利率</td><td>-9.1%</td><td>22.4%</td><td>39.8%</td><td>72.6%</td></tr><tr><td>淨利</td><td>-5.833</td><td>0.778</td><td>8.539</td><td>50.469</td></tr><tr><td>營運現金流</td><td>1.559</td><td>8.507</td><td>17.525</td><td>51.432</td></tr><tr><td>自由現金流</td><td>-6.117</td><td>0.121</td><td>1.668</td><td>26.172</td></tr></tbody></table></div>
+        <blockquote class="quote" style="margin-top:22px">最需要敬畏的不是 MU 的資產負債表，而是同一套資產在 FY23 曾出現負毛利、如今又有 70% 以上 TTM 毛利。這正是 CSP 所需安全邊際必須高於一般「低 Delta」直覺的原因。</blockquote>
+      </section>
+
+      <section id="risk">
+        <div class="section-head"><div><p class="kicker">05 · inverse thinking</p><h2>先寫下會錯的樣子。</h2></div><p class="section-note">下列不是恐嚇清單；它們是讓基本面論點與 CSP 損益平衡可被逐季驗證的觀察點。</p></div>
+        <div class="table-wrap"><table><thead><tr><th>失敗路徑</th><th>31 天／1 年研究機率</th><th>影響</th><th>領先指標</th></tr></thead><tbody><tr><td>ASP／毛利回歸快過長約保護</td><td>10–15%／30–40%</td><td class="caution">極高</td><td>Q4 指引、ASP vs. bit、SCA floor／ceiling 變化</td></tr><tr><td>AI 客戶延後拉貨或需求轉成庫存</td><td>5–10%／20–30%</td><td class="caution">高</td><td>雲端 Capex、CDBU、server CPU／電力瓶頸</td></tr><tr><td>HBM4E／節點良率或認證延後</td><td>5–10%／15–25%</td><td class="caution">高</td><td>sample 轉量產、份額、單位成本</td></tr><tr><td>高點 Capex／美國建廠執行失誤</td><td>10–15%／25–35%</td><td class="caution">高</td><td>Capex 超過 $27B、時程、補助里程碑</td></tr><tr><td>中國／出口管制／台灣尾端事件</td><td>5–10%／20–30%（台灣極端例外）</td><td class="caution">高至極高</td><td>新規、客戶許可、製造／物流中斷</td></tr></tbody></table></div>
+        <div class="two-col" style="margin-top:22px"><article class="card"><h3>管理層：執行好，不代表可忽略資本週期</h3><p>正面是償債、現金與技術執行；保留是 FY26 $27B 淨 Capex、2035 年前 $250B+ 美國投資、CEO 同時兼任 Chairman／President。資本配置的真正成績要在下一個低利用率週期才知道。</p></article><article class="card rust"><h3>CSP 的特別風險</h3><p>賣 put 的最壞情況不是少收權利金，而是以遠高於後續市價的成本被指派。期權的 IV、Delta、BBO 與 OI 都不能包住政策、戰爭、台灣、客戶延後或景氣反轉的跳空。</p></article></div>
+      </section>
+
+      <section id="decision">
+        <div class="section-head"><div><p class="kicker">06 · decision memo</p><h2>把好公司和<br>好價格分開。</h2></div><p class="section-note">四線研究的平均分數是 3.0 / 5：商業條件改善，但估值與短天期事件風險尚不支持把「權利金高」等同「可以放大曝險」。</p></div>
+        <div class="table-wrap"><table><thead><tr><th>研究維度</th><th>框架</th><th>評分</th><th>最重要判斷</th></tr></thead><tbody><tr><td>商業模式與護城河</td><td>段永平</td><td>2.9 / 5</td><td>高端產品有壁壘，整體仍缺跨週期定價權。</td></tr><tr><td>財務與估值</td><td>巴菲特</td><td>2.5 / 5</td><td>財務強，但高峰收益下沒有傳統安全邊際。</td></tr><tr><td>產業與競爭</td><td>芒格</td><td>3.5 / 5</td><td>AI 供給緊，卻不消除多供應商化與新增產能。</td></tr><tr><td>風險與管理層</td><td>李錄</td><td>3.2 / 5</td><td>經營執行佳；Capex、地緣與週期需要折價。</td></tr><tr><td><strong>綜合</strong></td><td>四線匯總</td><td><strong>3.0 / 5</strong></td><td><strong>好公司條件改善，現價與 CSP 仍應要求更大緩衝。</strong></td></tr></tbody></table></div>
+        <div class="two-col" style="margin-top:22px"><article class="card moss"><h3>若你沒有 MU 部位</h3><p><strong>觀望。</strong> 等待 ASP／bit 的組成、SCA 實際地板、HBM4E 量產與 2027 供給有更多證據。不要因為收益率年化看起來高而跳過「願意接股」這個問題。</p></article><article class="card moss"><h3>若你已決定願意持有 100 股</h3><p><strong>僅研究 7/31 $750 或 7/24 $750 的 bid 至 mid 限價。</strong> 開盤後若流動性、價差、事件閘門任一項變差，就不交易。每口須預留 $75,000 現金擔保。</p></article><article class="card rust"><h3>加倉信號</h3><p>bit 出貨改善且 ASP 未失速；SCA floor／訂金與履約穩定；HBM4E 認證如期；同業供給時程維持節制。</p></article><article class="card rust"><h3>減倉／停止 CSP 信號</h3><p>Q4 指引下修、ASP 先跌而 bit 不補、長約重談、BBO 惡化，或出現新的中國／台灣／出口限制事件。</p></article></div>
+        <details style="margin-top:28px"><summary>打開：巴菲特買入前 Checklist（10 項）</summary><div class="table-wrap"><table><thead><tr><th>檢查項</th><th>判定</th><th>一句話理由</th></tr></thead><tbody><tr><td>生意容易理解</td><td>部分</td><td>產品可理解，盈利週期不可簡化。</td></tr><tr><td>可持久護城河</td><td>部分</td><td>高端認證有壁壘，基礎品可多供貨。</td></tr><tr><td>管理層能力／誠信</td><td>大致通過</td><td>技術、流動性與償債執行佳，仍需看資本週期。</td></tr><tr><td>資本配置穿越週期</td><td>部分</td><td>Capex 的好壞尚未經下一個低谷驗證。</td></tr><tr><td>高且穩定 ROIC</td><td>未通過</td><td>高峰報酬不能代表跨週期報酬。</td></tr><tr><td>FCF 可預測</td><td>未通過</td><td>Capex、利用率與 ASP 皆高波動。</td></tr><tr><td>負債安全</td><td>通過</td><td>淨現金與流動性強。</td></tr><tr><td>估值有安全邊際</td><td>未通過</td><td>P/FCF、P/B 與正常化敏感度不支持。</td></tr><tr><td>主要風險可接受</td><td>部分</td><td>必須接受週期、政策與地緣尾端風險。</td></tr><tr><td>願意長期持有</td><td>視個人</td><td>CSP 被指派即是 100 股的真實承諾。</td></tr></tbody></table></div></details>
+      </section>
+
+      <section id="sources">
+        <div class="section-head"><div><p class="kicker">07 · sources &amp; limits</p><h2>資料有來源，<br>確定性仍有限。</h2></div><p class="section-note">報告特別保留資料差異與時效限制。即使兩個來源在截點一致，也無法把盤後、週末或下一個開盤的執行風險消掉。</p></div>
+        <ul class="source-list"><li><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000015/mu-20260528.htm">MU FY2026 Q3 10-Q（SEC）</a></li><li><a href="https://investors.micron.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-third-quarter">MU FY2026 Q3 業績／Q4 指引</a></li><li><a href="https://investors.micron.com/static-files/631b1a32-5537-46ae-8f40-82e42fc79dfe">MU Q3 prepared remarks</a></li><li><a href="https://investors.micron.com/events-and-presentations">MU IR Events</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm">MU FY2025 10-K（SEC）</a></li><li><a href="https://www.macrotrends.net/stocks/charts/MU/micron-technology/financial-statements">Macrotrends financial statements</a></li><li><a href="https://stockanalysis.com/stocks/mu/financials/">StockAnalysis financials</a></li><li><a href="https://www.trendforce.com/presscenter/news/20260703-13134.html">TrendForce 3Q26 memory-price study</a></li><li><a href="https://counterpointresearch.com/en/insights/global-dram-and-hbm-market-share">Counterpoint DRAM／HBM share</a></li></ul>
+        <div class="disclaimer"><strong>研究限制與風險揭露。</strong> 本機 OpenBB 於 2026-07-10 23:04 UTC 用 `cboe` 取回 13,540 筆、無 warnings；用 `yfinance` 取回 9,892 筆，含 pandas FutureWarning。Cboe BBO、yfinance last／OI／volume 可能延遲。本頁只對已抓到的歷史快照計算，不保證成交、不承諾獲利，也不構成任何人的下單建議。只有能全額現金擔保、且願意接收 100 股並承擔大幅下跌的人，才應進一步自行評估 CSP。</div>
+      </section>
+      <footer>MU 31 天 CSP 與投資研究 · 正體中文 · 資料截止 2026-07-11 07:04 CST · 以保守、可驗證的價格帶取代「高勝率」敘事。</footer>
+    </div>
+  </main>
+
+  <script>
+    const spot = 975.83;
+    const candidates = [
+      { expiration: '2026-07-31', dte: 20, strike: 750, bid: 15.15, ask: 16.85, mid: 16.00, oi: 1207, vol: 160, iv: 105.62, delta: -0.1177, spread: 10.63, rank: 1 },
+      { expiration: '2026-07-24', dte: 13, strike: 750, bid: 8.50, ask: 9.75, mid: 9.125, oi: 698, vol: 317, iv: 109.01, delta: -0.0887, spread: 13.70, rank: 2 },
+      { expiration: '2026-07-24', dte: 13, strike: 780, bid: 11.75, ask: 12.90, mid: 12.325, oi: 1190, vol: 177, iv: 105.86, delta: -0.1159, spread: 9.33, rank: 3 },
+      { expiration: '2026-07-31', dte: 20, strike: 760, bid: 16.50, ask: 18.75, mid: 17.625, oi: 784, vol: 84, iv: 105.22, delta: -0.1270, spread: 12.77, rank: 4 },
+      { expiration: '2026-07-24', dte: 13, strike: 800, bid: 14.40, ask: 15.80, mid: 15.10, oi: 1259, vol: 1528, iv: 104.16, delta: -0.1377, spread: 9.27, rank: 5 },
+      { expiration: '2026-07-31', dte: 20, strike: 800, bid: 23.20, ask: 25.80, mid: 24.50, oi: 1798, vol: 287, iv: 102.20, delta: -0.1698, spread: 10.61, rank: 6 },
+      { expiration: '2026-08-07', dte: 27, strike: 800, bid: 30.30, ask: 33.40, mid: 31.85, oi: 994, vol: 353, iv: 99.08, delta: -0.1895, spread: 9.73, rank: 7 },
+      { expiration: '2026-07-24', dte: 13, strike: 825, bid: 18.15, ask: 20.00, mid: 19.075, oi: 5546, vol: 118, iv: 101.68, delta: -0.1695, spread: 9.70, rank: 8 },
+      { expiration: '2026-07-24', dte: 13, strike: 820, bid: 17.65, ask: 19.85, mid: 18.75, oi: 1428, vol: 109, iv: 103.31, delta: -0.1627, spread: 11.73, rank: 9 },
+      { expiration: '2026-07-31', dte: 20, strike: 820, bid: 27.00, ask: 30.45, mid: 28.725, oi: 669, vol: 18, iv: 100.85, delta: -0.1946, spread: 12.01, rank: 10 },
+      { expiration: '2026-07-31', dte: 20, strike: 850, bid: 34.10, ask: 38.15, mid: 36.125, oi: 1747, vol: 201, iv: 98.93, delta: -0.2358, spread: 11.21, rank: 11 },
+      { expiration: '2026-07-24', dte: 13, strike: 850, bid: 23.15, ask: 26.65, mid: 24.90, oi: 1564, vol: 220, iv: 101.13, delta: -0.2063, spread: 14.06, rank: 12 }
+    ];
+    const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(value);
+    const shortDate = iso => { const [, month, day] = iso.match(/-(\d{2})-(\d{2})$/); return `${Number(month)}/${Number(day)}`; };
+    const state = { selected: candidates[0], visible: candidates };
+
+    function updateTicket() {
+      const c = state.selected;
+      const input = document.getElementById('credit');
+      const raw = Number(input.value);
+      const credit = Math.min(c.mid, Math.max(c.bid, Number.isFinite(raw) ? raw : c.mid));
+      const breakeven = c.strike - credit;
+      const cushion = (spot - breakeven) / spot * 100;
+      document.getElementById('ticketContract').textContent = `${shortDate(c.expiration)} · $${c.strike} Put · ${c.dte} DTE`;
+      document.getElementById('ticketRange').textContent = `${money(c.bid)}–${money(c.mid)}`;
+      document.getElementById('ticketPremium').textContent = money(credit * 100);
+      document.getElementById('ticketBreakEven').textContent = money(breakeven);
+      document.getElementById('ticketCushion').textContent = `${cushion.toFixed(2)}%`;
+      document.getElementById('ticketCash').textContent = money(c.strike * 100);
+      document.getElementById('ticketProxy').textContent = `${((1 - Math.abs(c.delta)) * 100).toFixed(2)}%`;
+    }
+
+    function renderRows() {
+      const oi = Number(document.getElementById('oi').value);
+      const delta = Number(document.getElementById('delta').value);
+      const dte = Number(document.getElementById('dte').value);
+      document.getElementById('oiOut').textContent = oi.toLocaleString('en-US');
+      document.getElementById('deltaOut').textContent = delta.toFixed(2);
+      document.getElementById('dteOut').textContent = dte;
+      state.visible = candidates.filter(c => c.oi >= oi && Math.abs(c.delta) <= delta && c.dte >= dte);
+      if (!state.visible.includes(state.selected)) state.selected = state.visible[0] || candidates[0];
+      document.getElementById('matchCount').textContent = `${state.visible.length} 筆`;
+      document.getElementById('optionRows').innerHTML = state.visible.map(c => {
+        const be = c.strike - c.mid;
+        const cushion = (spot - be) / spot * 100;
+        const active = c === state.selected ? 'active' : '';
+        return `<tr class="${active}" data-rank="${c.rank}" tabindex="0"><td><strong>${shortDate(c.expiration)} $${c.strike}</strong><br><span class="note">${c.dte} DTE · IV ${c.iv.toFixed(2)}%</span></td><td>${money(c.bid)} → ${money(c.mid)}</td><td>${c.oi.toLocaleString()} / ${c.vol.toLocaleString()}</td><td>${c.delta.toFixed(4)}</td><td>${money(be)}</td><td>${cushion.toFixed(2)}%</td><td>${c.spread.toFixed(2)}%</td></tr>`;
+      }).join('') || '<tr><td colspan="7">目前篩選沒有合約。這是提示條件太嚴，不是降低門檻的理由。</td></tr>';
+      document.querySelectorAll('[data-rank]').forEach(row => {
+        const choose = () => { state.selected = candidates.find(c => c.rank === Number(row.dataset.rank)); document.getElementById('credit').value = state.selected.mid.toFixed(2); renderRows(); updateTicket(); drawChart(); };
+        row.addEventListener('click', choose);
+        row.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); } });
+      });
+      updateTicket();
+      drawChart();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById('cushionChart');
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const w = rect.width, h = rect.height, pad = { l: 50, r: 20, t: 28, b: 28 };
+      const min = 680, max = 1000;
+      const x = value => pad.l + (value - min) / (max - min) * (w - pad.l - pad.r);
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = '12px system-ui'; ctx.fillStyle = '#696258'; ctx.strokeStyle = 'rgba(57,51,43,.2)';
+      [700, 800, 900, 975].forEach(value => { const px = x(value); ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke(); ctx.fillText(`$${value}`, px - 12, h - 9); });
+      const rows = state.visible.slice(0, 6);
+      rows.forEach((c, index) => { const y = pad.t + index * 29 + 12; const be = c.strike - c.mid; ctx.strokeStyle = '#66725a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x(be), y); ctx.lineTo(x(c.strike), y); ctx.stroke(); ctx.fillStyle = '#985a40'; ctx.beginPath(); ctx.arc(x(c.strike), y, 4, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#66725a'; ctx.beginPath(); ctx.arc(x(be), y, 4, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#26231f'; ctx.fillText(`${shortDate(c.expiration)} $${c.strike}`, 8, y + 4); });
+      ctx.strokeStyle = '#455363'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x(spot), pad.t - 5); ctx.lineTo(x(spot), h - pad.b); ctx.stroke(); ctx.fillStyle = '#455363'; ctx.fillText('現價', Math.min(x(spot) - 10, w - 38), 17);
+    }
+
+    ['oi', 'delta', 'dte'].forEach(id => document.getElementById(id).addEventListener('input', renderRows));
+    document.getElementById('credit').addEventListener('input', updateTicket);
+    window.addEventListener('resize', drawChart);
+    window.addEventListener('scroll', () => { const root = document.documentElement; document.getElementById('progress').style.width = `${root.scrollTop / (root.scrollHeight - root.clientHeight) * 100}%`; });
+    renderRows();
+  </script>
+</body>
+</html>
