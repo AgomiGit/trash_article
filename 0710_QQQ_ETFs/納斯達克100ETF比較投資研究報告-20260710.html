@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QQQM、IQQ、CNDX、EQQQ 納斯達克 100 ETF 比較投資研究報告。">
+  <title>納斯達克 100 ETF 比較報告｜侘寂研究室</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #e9e2d4;
+      --paper-light: #f6f1e7;
+      --paper-deep: #d6cab8;
+      --ink: #292720;
+      --muted: #71695d;
+      --line: rgba(53, 47, 38, .18);
+      --line-strong: rgba(53, 47, 38, .42);
+      --moss: #64735d;
+      --moss-wash: #dce3d7;
+      --rust: #9b6047;
+      --clay: #b78c6b;
+      --indigo: #495362;
+      --shadow: 0 18px 52px rgba(48, 39, 27, .10);
+      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --serif: ui-serif, "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+      --mono: "SFMono-Regular", Consolas, monospace;
+      --max: 1180px;
+      --radius: 7px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 7%, rgba(100, 115, 93, .16), transparent 20rem),
+        radial-gradient(circle at 90% 19%, rgba(155, 96, 71, .11), transparent 24rem),
+        linear-gradient(90deg, rgba(38, 35, 28, .03) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(38, 35, 28, .025) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, auto, 34px 34px, 34px 34px, auto;
+      font: 16px/1.78 var(--serif);
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+      opacity: .5;
+      background-image:
+        radial-gradient(rgba(45, 40, 32, .10) .42px, transparent .65px),
+        radial-gradient(rgba(155, 96, 71, .08) .35px, transparent .7px);
+      background-size: 7px 7px, 11px 11px;
+      mix-blend-mode: multiply;
+    }
+    a { color: inherit; text-decoration-color: rgba(100, 115, 93, .65); text-underline-offset: .2em; }
+    a:hover { color: var(--moss); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid rgba(100, 115, 93, .62); outline-offset: 3px; }
+
+    .progress { position: fixed; inset: 0 auto auto 0; z-index: 30; width: 0; height: 3px; background: linear-gradient(90deg, var(--rust), var(--moss), var(--indigo)); }
+    .shell { width: min(var(--max), calc(100% - 36px)); margin: 0 auto; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+      gap: clamp(28px, 5vw, 76px);
+      align-items: center;
+      min-height: 90vh;
+      padding: 52px 0 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .seal {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      margin-bottom: 26px;
+      border: 1px solid var(--line-strong);
+      color: var(--rust);
+      background: rgba(246, 241, 231, .44);
+      font: 700 27px/1 var(--serif);
+      transform: rotate(-5deg);
+    }
+    .eyebrow { margin: 0 0 10px; color: var(--muted); font: 700 12px/1.45 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { color: var(--ink); font-weight: 680; line-height: 1.1; }
+    h1 { max-width: 810px; margin-bottom: 20px; font-size: clamp(3rem, 7.1vw, 6.6rem); letter-spacing: -.06em; }
+    h2 { margin-bottom: 14px; font-size: clamp(2rem, 4.4vw, 3.55rem); letter-spacing: -.04em; }
+    h3 { font-size: 1.22rem; }
+    .lead { max-width: 710px; margin-bottom: 0; color: #3c3830; font-size: clamp(1.1rem, 2.1vw, 1.4rem); }
+    .meta { margin: 26px 0 0; color: var(--muted); font: 13px/1.65 var(--sans); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .button, .profile-button {
+      min-height: 42px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: rgba(246, 241, 231, .58);
+      color: var(--ink);
+      padding: 9px 14px;
+      font: 650 13px/1.25 var(--sans);
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover, .profile-button:hover { border-color: var(--moss); background: rgba(255,255,255,.54); transform: translateY(-1px); }
+    .button.primary { border-color: var(--moss); background: var(--moss); color: #f8f5ee; }
+
+    .verdict-card {
+      position: relative;
+      display: flex;
+      min-height: 430px;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(140deg, rgba(247, 243, 233, .85), rgba(214, 202, 184, .48));
+      box-shadow: var(--shadow);
+    }
+    .verdict-card::before, .verdict-card::after { position: absolute; content: ""; pointer-events: none; }
+    .verdict-card::before { right: -100px; top: -110px; width: 250px; height: 250px; border: 1px solid rgba(100, 115, 93, .25); border-radius: 42% 58% 47% 53% / 55% 41% 59% 45%; transform: rotate(18deg); }
+    .verdict-card::after { right: -50px; bottom: -70px; width: 220px; height: 220px; border: 1px solid rgba(155, 96, 71, .25); border-radius: 58% 42% 57% 43% / 39% 56% 44% 61%; transform: rotate(-13deg); }
+    .verdict-rank { position: relative; z-index: 1; color: var(--moss); font: 700 13px/1.4 var(--sans); letter-spacing: .08em; }
+    .verdict-ticker { position: relative; z-index: 1; margin: 12px 0; font-size: clamp(3.5rem, 8vw, 6.5rem); letter-spacing: -.07em; }
+    .verdict-copy { position: relative; z-index: 1; max-width: 380px; margin: 0; color: var(--muted); }
+    .verdict-rule { position: relative; z-index: 1; width: 88px; height: 1px; margin: 20px 0; background: var(--rust); }
+    .verdict-note { position: relative; z-index: 1; margin: 0; color: var(--ink); font-size: .98rem; }
+
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      border-bottom: 1px solid var(--line);
+      background: rgba(233, 226, 212, .88);
+      backdrop-filter: blur(12px);
+    }
+    .topnav .shell { display: flex; gap: 6px; overflow: auto; padding: 10px 0; scrollbar-width: none; }
+    .topnav .shell::-webkit-scrollbar { display: none; }
+    .topnav a { flex: 0 0 auto; color: var(--muted); padding: 5px 8px; font: 700 12px/1.25 var(--sans); text-decoration: none; }
+    .topnav a:hover { color: var(--moss); }
+
+    main { padding: 76px 0 90px; }
+    section { scroll-margin-top: 58px; }
+    .section { padding: 74px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: minmax(0, .88fr) minmax(260px, .7fr); gap: 36px; align-items: end; margin-bottom: 32px; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .index-number { color: var(--rust); font: 700 13px/1.4 var(--sans); letter-spacing: .1em; }
+
+    .fact-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line); }
+    .fact { min-height: 130px; padding: 17px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(246, 241, 231, .28); }
+    .fact span { display: block; color: var(--muted); font: 700 11px/1.35 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+    .fact strong { display: block; margin-top: 10px; font-size: clamp(1.28rem, 2.5vw, 2rem); line-height: 1.1; }
+    .fact small { display: block; margin-top: 6px; color: var(--muted); font: 12px/1.45 var(--sans); }
+
+    .profile-grid { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr); gap: 16px; }
+    .profile-choices { display: grid; gap: 8px; }
+    .profile-button { width: 100%; text-align: left; }
+    .profile-button[aria-pressed="true"] { border-color: var(--moss); color: var(--moss); background: var(--moss-wash); }
+    .profile-answer { min-height: 240px; padding: 28px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(246, 241, 231, .64); box-shadow: 0 12px 38px rgba(48, 39, 27, .06); }
+    .profile-answer .answer-ticker { display: block; margin: 8px 0 12px; color: var(--moss); font-size: clamp(2.6rem, 5vw, 4.3rem); font-weight: 700; line-height: 1; letter-spacing: -.06em; }
+    .profile-answer p { margin: 0; color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(246, 241, 231, .37); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
+    th, td { padding: 15px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); background: rgba(214, 202, 184, .34); font: 700 11px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    td { font-size: .96rem; }
+    td strong { color: var(--ink); }
+    .badge { display: inline-block; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 7px; color: var(--muted); font: 700 10px/1.2 var(--sans); }
+    .badge.moss { color: var(--moss); border-color: rgba(100,115,93,.5); background: var(--moss-wash); }
+    .badge.rust { color: var(--rust); border-color: rgba(155,96,71,.5); background: #eeded4; }
+
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .note, .quote, .warning, .source-box { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(246, 241, 231, .46); }
+    .note h3, .warning h3 { margin-bottom: 8px; }
+    .note p, .warning p, .source-box p { margin: 0; color: var(--muted); }
+    .quote { display: grid; align-content: center; min-height: 190px; border-left: 3px solid var(--rust); color: #3c3830; font-size: 1.18rem; }
+    .quote cite { display: block; margin-top: 12px; color: var(--muted); font: 700 12px/1.4 var(--sans); font-style: normal; }
+    .warning { border-color: rgba(155,96,71,.45); background: rgba(238, 222, 212, .42); }
+
+    .cost-grid { display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 1.2fr); gap: 20px; }
+    .simulator { padding: 25px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: linear-gradient(150deg, rgba(246,241,231,.82), rgba(220,227,215,.5)); }
+    .simulator label { display: block; margin-top: 17px; color: var(--muted); font: 700 12px/1.4 var(--sans); }
+    .simulator label:first-child { margin-top: 0; }
+    select, input[type="range"] { width: 100%; margin-top: 8px; accent-color: var(--moss); }
+    select { border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper-light); padding: 9px; color: var(--ink); }
+    .sim-output { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .sim-output strong { display: block; color: var(--moss); font: 700 clamp(2rem, 4vw, 3.4rem)/1 var(--serif); letter-spacing: -.05em; }
+    .sim-output p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    .cost-list { display: grid; gap: 10px; }
+    .cost-row { display: grid; grid-template-columns: 78px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cost-row:last-child { border-bottom: 0; }
+    .cost-bar { height: 9px; overflow: hidden; border-radius: 999px; background: rgba(73,83,98,.13); }
+    .cost-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--moss), var(--clay)); }
+    .cost-value { color: var(--muted); font: 700 12px/1 var(--sans); }
+
+    .tax-map { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); gap: 14px; align-items: stretch; }
+    .tax-path { padding: 22px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(246, 241, 231, .52); }
+    .tax-path h3 { margin-bottom: 10px; }
+    .tax-path ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
+    .tax-path li + li { margin-top: 8px; }
+    .tax-arrow { display: grid; place-items: center; color: var(--rust); font: 32px/1 var(--serif); }
+
+    .risk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .risk { min-height: 178px; padding: 22px; background: rgba(246, 241, 231, .7); }
+    .risk .risk-level { display: block; margin-bottom: 13px; color: var(--rust); font: 700 11px/1.3 var(--sans); letter-spacing: .08em; }
+    .risk p { margin: 9px 0 0; color: var(--muted); }
+
+    details { border-top: 1px solid var(--line); }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary { padding: 17px 2px; font: 700 16px/1.45 var(--serif); cursor: pointer; }
+    details p, details ul { max-width: 880px; margin: 0 0 20px; color: var(--muted); }
+    details ul { padding-left: 1.2em; }
+    .source-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .source-list li { padding: 14px; border: 1px solid var(--line); background: rgba(246,241,231,.42); font: 13px/1.55 var(--sans); }
+    footer { padding: 34px 0 54px; color: var(--muted); font: 12px/1.65 var(--sans); }
+    footer p { max-width: 900px; margin: 0; }
+
+    @media (max-width: 820px) {
+      .hero, .section-head, .profile-grid, .cost-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-top: 46px; }
+      .verdict-card { min-height: 330px; }
+      .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split, .risk-list, .source-list { grid-template-columns: 1fr; }
+      .tax-map { grid-template-columns: 1fr; }
+      .tax-arrow { min-height: 26px; transform: rotate(90deg); }
+      .section { padding: 56px 0; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(var(--max), calc(100% - 24px)); }
+      h1 { font-size: clamp(3rem, 16vw, 4.8rem); }
+      .fact-strip { grid-template-columns: 1fr 1fr; }
+      .fact { min-height: 115px; padding: 14px; }
+      .cost-row { grid-template-columns: 62px 1fr; }
+      .cost-value { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="shell hero">
+    <div>
+      <div class="seal" aria-hidden="true">研</div>
+      <p class="eyebrow">侘寂研究室 · 2026.07.10</p>
+      <h1>指數相同，<br>外殼不同。</h1>
+      <p class="lead">QQQM、IQQ、CNDX、EQQQ 都把資金放進 Nasdaq-100；臺灣投資人真正需要比較的，是稅務、遺產、累積方式與能否安靜地長抱。</p>
+      <p class="meta">資料截止：以各來源最後可得資料為準，多數基金資料截至 2026-06-30 至 2026-07-08。教育研究，非投資、稅務或法律意見。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#verdict">看最終判斷</a>
+        <a class="button" href="#fit">依我的情境選擇</a>
+        <a class="button" href="#sources">查核資料來源</a>
+      </div>
+    </div>
+    <aside class="verdict-card" aria-label="核心結論">
+      <span class="verdict-rank">FOR TAIWAN-BASED LONG-TERM INVESTORS</span>
+      <strong class="verdict-ticker">CNDX</strong>
+      <span class="verdict-rule" aria-hidden="true"></span>
+      <p class="verdict-copy">同一批企業，選擇愛爾蘭 UCITS 與累積型，通常比省下幾個基點更符合非美國投資人的長期結構。</p>
+      <p class="verdict-note">例外：立即需要成熟美國流動性，選 QQQM；需要現金流，才選 EQQQ；IQQ 先觀察。</p>
+    </aside>
+  </header>
+
+  <nav class="topnav" aria-label="章節導覽">
+    <div class="shell">
+      <a href="#essence">摘要</a>
+      <a href="#fit">適配</a>
+      <a href="#overview">基金總覽</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#performance">績效與風險</a>
+      <a href="#cost">成本</a>
+      <a href="#tax">稅務結構</a>
+      <a href="#liquidity">流動性</a>
+      <a href="#risks">風險</a>
+      <a href="#verdict">結論</a>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section class="section" id="essence">
+      <div class="section-head">
+        <div>
+          <p class="index-number">01 · EXECUTIVE SUMMARY</p>
+          <h2>不是四種分散，<br>而是同一種曝險的四種包裝。</h2>
+        </div>
+        <p>四檔均追蹤 Nasdaq-100。差別主要不在持股，而在基金註冊地、費率、配息／累積、交易線與跨境稅務。用四檔同時持有，並不會增加股票分散度。</p>
+      </div>
+      <div class="fact-strip" aria-label="核心資料">
+        <div class="fact"><span>首選 · 臺灣長抱</span><strong>CNDX</strong><small>愛爾蘭 UCITS · 累積型</small></div>
+        <div class="fact"><span>立即美股流動性</span><strong>QQQM</strong><small>AUM 約 $1,013 億 · 0.15%</small></div>
+        <div class="fact"><span>最低顯性費率</span><strong>IQQ</strong><small>淨 0.10% 至 2027-07-31</small></div>
+        <div class="fact"><span>現金流需求</span><strong>EQQQ</strong><small>愛爾蘭 UCITS · 季配</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="fit">
+      <div class="section-head">
+        <div>
+          <p class="index-number">02 · INVESTOR FIT</p>
+          <h2>先決定你要解決的問題。</h2>
+        </div>
+        <p>選擇情境後，頁面會給出報告中的對應結論；這不是個別投資建議，而是把同一份研究轉成可檢查的決策規則。</p>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-choices" role="group" aria-label="投資人情境">
+          <button class="profile-button" type="button" aria-pressed="true" data-profile="taiwan">臺灣投資人，10 年以上、不需現金流</button>
+          <button class="profile-button" type="button" aria-pressed="false" data-profile="liquidity">今天就要美國市場成熟流動性</button>
+          <button class="profile-button" type="button" aria-pressed="false" data-profile="cost">成本敏感，接受美國基金結構</button>
+          <button class="profile-button" type="button" aria-pressed="false" data-profile="income">需要定期美元現金流</button>
+        </div>
+        <div class="profile-answer" id="profileAnswer" aria-live="polite">
+          <p class="eyebrow">較合適的選擇</p>
+          <strong class="answer-ticker">CNDX</strong>
+          <p>愛爾蘭 UCITS、累積型與約 $290 億基金規模，使它成為多數臺灣長期投資人的結構首選。以 ISIN <code>IE00B53SZB19</code> 下單，避免將 CNDX、SXRV、CSNDX 誤當成不同基金。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="section-head">
+        <div>
+          <p class="index-number">03 · FUND OVERVIEW</p>
+          <h2>基金總覽</h2>
+        </div>
+        <p>IQQ 是 2026-07-08 才成立的新基金；截至研究日，官方尚未有可比較的 AUM、持倉、成交量、30 日價差或績效資料。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>項目</th><th>QQQM</th><th>IQQ</th><th>CNDX</th><th>EQQQ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>發行人／結構</strong></td><td>Invesco／美國 ETF</td><td>iShares／iShares Trust</td><td>iShares VII plc</td><td>Invesco Markets III plc</td></tr>
+            <tr><td><strong>註冊地</strong></td><td>美國</td><td>美國</td><td>愛爾蘭</td><td>愛爾蘭</td></tr>
+            <tr><td><strong>UCITS</strong></td><td><span class="badge rust">否</span></td><td><span class="badge rust">否</span></td><td><span class="badge moss">是</span></td><td><span class="badge moss">是</span></td></tr>
+            <tr><td><strong>基準指數</strong></td><td>Nasdaq-100</td><td>Nasdaq-100</td><td>Nasdaq-100</td><td>Nasdaq-100 (USD)</td></tr>
+            <tr><td><strong>追蹤方法</strong></td><td>至少 90% 投資成分股</td><td>目標追蹤；實際持倉尚未揭露</td><td>實物、複製</td><td>實物、盡可能持有全成分</td></tr>
+            <tr><td><strong>基金 AUM</strong></td><td>$1,013 億</td><td>$0（初始化資料）</td><td>$290.14 億</td><td>$204.13 億</td></tr>
+            <tr><td><strong>費率</strong></td><td>0.15%</td><td>表定 0.12%；淨 0.10% 至 2027-07-31</td><td>0.30%</td><td>0.30%</td></tr>
+            <tr><td><strong>成立日</strong></td><td>2020-10-13</td><td>2026-07-08</td><td>2010-01-26</td><td>2002-12-02</td></tr>
+            <tr><td><strong>收益處理</strong></td><td>美國配息型 ETF</td><td>尚無實際配息紀錄</td><td><strong>累積（Acc）</strong></td><td><strong>季配（Dist）</strong></td></tr>
+            <tr><td><strong>主要交易線</strong></td><td>Nasdaq · USD</td><td>Nasdaq · USD</td><td>LSE CNDX · USD；Xetra SXRV · EUR</td><td>LSE EQQQ · GBP 報價／基金 USD</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="split" style="margin-top:20px">
+        <article class="note"><h3>AUM 不能粗暴相減</h3><p>CNDX 的 iShares 基金級 AUM 為 $290.14 億，LSE USD 交易線頁面為 $271.53 億，日期與口徑不同，檢核差 3.31%。EQQQ 的 LSE AUM 是 GBP 交易線口徑，不能和 Invesco 的 USD 基金級數字直接相減。</p></article>
+        <article class="warning"><h3>IQQ：資料充分 ≠ 實績充分</h3><p>BlackRock 的法定資訊、費率與指數目標已可查核；但新基金尚無可觀察的 tracking difference、價差與創設／贖回效率。不要用品牌取代這些資料。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="section-head">
+        <div>
+          <p class="index-number">04 · PORTFOLIO</p>
+          <h2>真正的風險在指數，<br>不是代號。</h2>
+        </div>
+        <p>成熟三檔追蹤同一 Nasdaq-100，成分股重疊實質接近 100%。100 檔不等於平均分散；大型科技與通訊公司仍明顯主導報酬。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>曝險／集中度</th><th>可驗證數據</th><th>投資含義</th></tr></thead>
+          <tbody>
+            <tr><td><strong>QQQM 前十大</strong></td><td>46.55%（2026-04-30）</td><td>少數 mega-cap 的估值與獲利可主導整體報酬。</td></tr>
+            <tr><td><strong>CNDX 前十大</strong></td><td>47.37%（LSE 2026-05-31）</td><td>與 QQQM 近乎一致；基金數量不代表更分散。</td></tr>
+            <tr><td><strong>EQQQ 前十大</strong></td><td>45.10%（LSE 2026-06-30）</td><td>日期不同，不可解讀為結構性較分散。</td></tr>
+            <tr><td><strong>科技產業</strong></td><td>約 58.20%</td><td>這不是廣泛美股指數。</td></tr>
+            <tr><td><strong>通訊服務／可選消費</strong></td><td>約 14.14%／11.05%</td><td>Meta、Alphabet、Amazon、Tesla 使它不只是半導體 ETF。</td></tr>
+            <tr><td><strong>美國國家曝險</strong></td><td>約 97.44%</td><td>交易幣別換成 EUR 或 GBP，並不會把經濟曝險變成歐洲。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="split" style="margin-top:20px">
+        <blockquote class="quote">「十年後的護城河並不在 ETF 發行商，而在指數內企業是否仍能把高估值轉化為自由現金流。」<cite>— 巴菲特式追問</cite></blockquote>
+        <article class="note"><h3>2026 指數方法更新</h3><p>Nasdaq-100 是修正市值加權、排除金融公司的規則型指數。2026-05-01 的方法更新，讓符合條件的超大型新上市公司可在 15 個交易日後快速納入，增加了被動資金快速買入新 IPO 的規則風險。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="performance">
+      <div class="section-head">
+        <div>
+          <p class="index-number">05 · PERFORMANCE & RISK</p>
+          <h2>日期不同，<br>不要硬排誰贏。</h2>
+        </div>
+        <p>同指數基金在同一 NAV 截止日的合理差異通常只來自費率、交易成本與小幅複製差。一個月的市場波動，往往遠大於費率差。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ETF</th><th>截止日</th><th>1Y</th><th>3Y</th><th>5Y</th><th>自成立／備註</th></tr></thead>
+          <tbody>
+            <tr><td><strong>QQQM</strong><br><span class="badge">NAV，年化</span></td><td>2026-03-31</td><td>23.79%</td><td>22.43%</td><td>13.37%</td><td>13.88%（自 2020-10-13）</td></tr>
+            <tr><td><strong>CNDX</strong><br><span class="badge">NAV，年化</span></td><td>2026-06-30</td><td>33.85%</td><td>26.30%</td><td>16.19%</td><td>19.36%（自 2010-01-26）</td></tr>
+            <tr><td><strong>EQQQ</strong><br><span class="badge">NAV，累積</span></td><td>2026-05-31</td><td>42.50%</td><td>114.99%</td><td>125.79%</td><td>2,904.55%（自 2002-12-02）</td></tr>
+            <tr><td><strong>IQQ</strong></td><td>2026-07-10</td><td>—</td><td>—</td><td>—</td><td>上市初期，無歷史績效</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" style="margin-top:20px">
+        <table>
+          <thead><tr><th>風險／追蹤項目</th><th>QQQM</th><th>IQQ</th><th>CNDX</th><th>EQQQ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>已揭露 3Y 波動率</strong></td><td>17.23%</td><td>不適用</td><td>17.09%</td><td>未取得同口徑發行商數字</td></tr>
+            <tr><td><strong>1Y tracking difference</strong></td><td>-20 bps</td><td>不適用</td><td>-27 bps</td><td>-30 bps</td></tr>
+            <tr><td><strong>Tracking error</strong></td><td>發行商未公開同口徑數字</td><td>不適用</td><td>發行商未公開同口徑數字</td><td>發行商未公開同口徑數字</td></tr>
+            <tr><td><strong>最大回撤</strong></td><td>-35.04%（基金自成立）</td><td>不適用</td><td>未取得可稽核基金級數字</td><td>未取得可稽核基金級數字</td></tr>
+            <tr><td><strong>2022 曆年 NAV 報酬</strong></td><td>指數約 -32.6%</td><td>不適用</td><td>-32.7%</td><td>-32.63%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="cost">
+      <div class="section-head">
+        <div>
+          <p class="index-number">06 · TOTAL HOLDING COST</p>
+          <h2>幾個基點很小，<br>尾端風險很大。</h2>
+        </div>
+        <p>成本試算使用 0.41% 年化現金股利殖利率代理，只估算 TER 與美國股利預扣；不含佣金、換匯、價差、臺灣個人基本稅額與遺產稅。</p>
+      </div>
+      <div class="cost-grid">
+        <div class="simulator">
+          <p class="eyebrow">機械複利試算 · 非報酬預測</p>
+          <label for="fundSelect">選擇基金</label>
+          <select id="fundSelect">
+            <option value="QQQM">QQQM · 27.30 bps 年化摩擦</option>
+            <option value="IQQ">IQQ · 24.30 bps（2027 後保守假設）</option>
+            <option value="CNDX" selected>CNDX · 36.15 bps 年化摩擦</option>
+            <option value="EQQQ">EQQQ · 36.15 bps + 配息摩擦</option>
+          </select>
+          <label for="years">持有年數：<output id="yearsOutput">20</output> 年</label>
+          <input id="years" type="range" min="5" max="30" value="20">
+          <div class="sim-output">
+            <strong id="futureValue">$435,866</strong>
+            <p id="simDetail">$100,000 起始本金、稅前年化 8% 的機械情境；這不是預測，也未把遺產稅定價。</p>
+          </div>
+        </div>
+        <div class="cost-list" aria-label="年化已知摩擦">
+          <div class="cost-row"><strong>QQQM</strong><div class="cost-bar"><span style="width:75%"></span></div><span class="cost-value">27.30 bps</span></div>
+          <div class="cost-row"><strong>IQQ</strong><div class="cost-bar"><span style="width:67%"></span></div><span class="cost-value">22.30 bps 暫時／24.30 bps 後</span></div>
+          <div class="cost-row"><strong>CNDX</strong><div class="cost-bar"><span style="width:100%"></span></div><span class="cost-value">36.15 bps</span></div>
+          <div class="cost-row"><strong>EQQQ</strong><div class="cost-bar"><span style="width:100%"></span></div><span class="cost-value">36.15 bps + 再投資摩擦</span></div>
+          <div class="source-box"><p><strong>模型邏輯：</strong>QQQM／IQQ：美國 ETF 15／10 或 12 bps TER + 0.41% × 30% 預扣。CNDX／EQQQ：愛爾蘭 UCITS 30 bps TER + 0.41% × 15% 基金層預扣。IQQ 的 0.10% 淨費率僅至 2027-07-31。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tax">
+      <div class="section-head">
+        <div>
+          <p class="index-number">07 · TAX & STRUCTURE</p>
+          <h2>對臺灣人，<br>遺產結構比費率更像地基。</h2>
+        </div>
+        <p>下面比較的是一般結構，不是個人稅務意見。國籍、稅務居所、總資產與傳承安排都可能改變結果。</p>
+      </div>
+      <div class="tax-map">
+        <article class="tax-path">
+          <p class="eyebrow">美國註冊 · QQQM / IQQ</p>
+          <h3>較低顯性費率，較重結構尾端</h3>
+          <ul>
+            <li>對無協定臺灣居民，美國來源股利通常 30% 預扣。</li>
+            <li>美國市場證券屬非居民非公民的美國境內資產；一般 $60,000 以上即可能觸發 706-NA 申報／課稅問題。</li>
+            <li>美元交易、成熟市場（IQQ 除外）很直接，但不是遺產規劃的答案。</li>
+          </ul>
+        </article>
+        <div class="tax-arrow" aria-hidden="true">→</div>
+        <article class="tax-path">
+          <p class="eyebrow">愛爾蘭 UCITS · CNDX / EQQQ</p>
+          <h3>較高 TER，較適合非美國長抱</h3>
+          <ul>
+            <li>基金以愛爾蘭身分對美國股利通常適用 15% 條約稅率。</li>
+            <li>份額通常不是直接美國境內證券；仍須向跨境專業人士取得個案確認。</li>
+            <li>CNDX 累積、EQQQ 季配；交易貨幣不是匯率避險，核心經濟曝險仍是 USD。</li>
+          </ul>
+        </article>
+      </div>
+      <div class="warning" style="margin-top:20px"><h3>臺灣個人基本稅額</h3><p>同一申報戶全年海外所得達 NT$1,000,000 時，應全數計入基本所得額；114 年度基本所得額扣除額為 NT$7,500,000，超過後按 20% 計算基本稅額，若高於一般所得稅才補差額。累積型不等於臺灣端「零稅」。</p></div>
+    </section>
+
+    <section class="section" id="liquidity">
+      <div class="section-head">
+        <div>
+          <p class="index-number">08 · LIQUIDITY</p>
+          <h2>流動性，<br>看可執行價格，不只看成交股數。</h2>
+        </div>
+        <p>ETF 的流動性來自二級市場報價與一級市場 AP 創設／贖回。單一交易線成交量不足以代表基金整體流動性，也不能替代限價單。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ETF</th><th>主要市場</th><th>可得交易證據</th><th>下單判斷</th></tr></thead>
+          <tbody>
+            <tr><td><strong>QQQM</strong></td><td>Nasdaq · USD</td><td>AUM 約 $1,013 億；2026-06-29 單日成交 356 萬股</td><td>成熟市場；以限價單直接買入。</td></tr>
+            <tr><td><strong>IQQ</strong></td><td>Nasdaq · USD</td><td>官方截至 2026-07-08 仍無 AUM、成交或 30 日中位價差</td><td>不要使用市價單；等候 30 日資料與規模形成。</td></tr>
+            <tr><td><strong>CNDX</strong></td><td>LSE USD／Xetra EUR 等</td><td>LSE 2026-07-03：8,252 單位、約 $854 萬 on-book turnover</td><td>用 ISIN 比較交易線；持 USD 時可優先檢查 LSE USD 線。</td></tr>
+            <tr><td><strong>EQQQ</strong></td><td>LSE · GBP 報價</td><td>2026-07-06：317,831 股、約 £931.6 萬 turnover；單日約 3.85 bps 報價差</td><td>成熟，但單日價差不是平均值；維持限價單紀律。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:20px"><h3>不列出做市商名單</h3><p>本次發行商與交易所公開頁面沒有提供可稽核、即時且具約束力的指定做市商名單，因此不列出可能已變更的名稱。交易時應關注限價深度、NAV 溢折價與美股市場重疊時段。</p></div>
+    </section>
+
+    <section class="section" id="risks">
+      <div class="section-head">
+        <div>
+          <p class="index-number">09 · INVERSION</p>
+          <h2>反過來想，<br>哪裡會讓長抱失敗？</h2>
+        </div>
+        <p>最強的反方論點不是「這些公司不好」，而是「集中成長股與任何價格都不是同一件事」。</p>
+      </div>
+      <div class="risk-list">
+        <article class="risk"><span class="risk-level">HIGH IMPACT</span><h3>估值壓縮與利率上升</h3><p>QQQM 自成立最大回撤約 -35.04%。若這個幅度會逼你賣出，部位本身就過大。</p></article>
+        <article class="risk"><span class="risk-level">HIGH IMPACT</span><h3>mega-cap 集中</h3><p>前十大約佔 45–47%。AI 資本支出或獲利預期落空，四檔會一起受傷。</p></article>
+        <article class="risk"><span class="risk-level">STRUCTURAL</span><h3>美國遺產稅</h3><p>QQQM／IQQ 的低頻高損失風險，不能只用每年 bps 節省衡量。</p></article>
+        <article class="risk"><span class="risk-level">NEW FUND</span><h3>IQQ 仍未證明</h3><p>費率優惠會到期；流動性、持倉、tracking difference 與創設效率尚無實績。</p></article>
+        <article class="risk"><span class="risk-level">CURRENCY</span><h3>USD／TWD</h3><p>用 EUR 或 GBP 交易線買 CNDX／EQQQ，並不消除美元企業現金流的經濟曝險。</p></article>
+        <article class="risk"><span class="risk-level">INDEX RULES</span><h3>方法與快速納入</h3><p>新規則可讓超大型 IPO 更快進入指數；被動資金可能成為短期流動性的另一端。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="verdict">
+      <div class="section-head">
+        <div>
+          <p class="index-number">10 · FINAL VERDICT</p>
+          <h2>買對外殼，<br>再談長期所有權。</h2>
+        </div>
+        <p>ETF 的價值不在預測明年的漲跌，而在用可承受的結構，持有你希望十年後仍存在的企業經濟價值。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>排名</th><th>ETF</th><th>適合誰</th><th>不適合誰</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>CNDX</strong></td><td>臺灣／歐洲長抱、不需現金流、重視遺產與累積結構</td><td>只追求最低 TER、或必須在美國交易深度立即執行者</td></tr>
+            <tr><td>2</td><td><strong>QQQM</strong></td><td>接受美國基金結構、需成熟美國流動性、即刻下單</td><td>部位可能超過美國遺產稅敏感門檻者</td></tr>
+            <tr><td>3</td><td><strong>IQQ</strong></td><td>願意等待新基金數據形成、費率敏感且接受美國結構者</td><td>現在就需要可驗證 AUM、價差、持倉與追蹤歷史者</td></tr>
+            <tr><td>4</td><td><strong>EQQQ</strong></td><td>真正需要季配美元現金流者</td><td>不需現金流、希望降低再投資與申報摩擦者</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="split" style="margin-top:20px">
+        <article class="quote">「我會先買能讓家人簡單繼承的長期所有權，再去計較 5 個基點。」<cite>— 巴菲特式 ETF 結論</cite></article>
+        <article class="note"><h3>行動清單</h3><p><strong>新建臺灣長期倉：</strong>CNDX，先確認 ISIN 與交易線。<br><strong>已有 QQQM：</strong>不必為小額費率頻繁換倉，但在部位接近 $60,000 前重估結構。<br><strong>看上 IQQ：</strong>先等 30 日價差、AUM、持倉與追蹤資料。<br><strong>配息需求：</strong>才考慮 EQQQ。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section-head">
+        <div>
+          <p class="index-number">SOURCE NOTES</p>
+          <h2>可回到一手資料查核。</h2>
+        </div>
+        <p>數字以來源註明的時間為準。IQQ 是新基金，部分欄位的正確答案是「尚無資料」；這比填入推測值更有用。</p>
+      </div>
+      <ul class="source-list">
+        <li><a href="https://www.invesco.com/us/en/financial-products/etfs/invesco-nasdaq-100-etf.html" target="_blank" rel="noreferrer">Invesco · QQQM 產品頁</a></li>
+        <li><a href="https://www.invesco.com/content/dam/invesco/us/en/product-documents/etf/infographic/invesco-nasdaq-100-etf-infographic.pdf" target="_blank" rel="noreferrer">Invesco · QQQM factsheet</a></li>
+        <li><a href="https://www.ishares.com/us/products/351653/ishares-nasdaq-100-etf" target="_blank" rel="noreferrer">iShares · IQQ 官方頁</a></li>
+        <li><a href="https://www.investing.com/news/stock-market-news/blackrock-to-launch-nasdaq100-etf-challenging-invescos-dominance-as-ai-rally-boosts-demand-4778907" target="_blank" rel="noreferrer">Reuters · IQQ 上市與費率新聞</a></li>
+        <li><a href="https://www.ishares.com/uk/individual/en/products/253741/CNDX?siteEntryPassthrough=true&amp;switchLocale=y" target="_blank" rel="noreferrer">iShares · CNDX 官方頁</a></li>
+        <li><a href="https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE0032077012_factsheet_en.pdf" target="_blank" rel="noreferrer">Invesco · EQQQ factsheet</a></li>
+        <li><a href="https://www.londonstockexchange.com/stock/CNDX/ishares/company-page" target="_blank" rel="noreferrer">London Stock Exchange · CNDX</a></li>
+        <li><a href="https://www.londonstockexchange.com/stock/EQQQ/invesco/company-page" target="_blank" rel="noreferrer">London Stock Exchange · EQQQ</a></li>
+        <li><a href="https://indexes.nasdaqomx.com/Index/Overview/NDX" target="_blank" rel="noreferrer">Nasdaq · NDX 指數概覽</a></li>
+        <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-estate-taxes-for-nonresidents-not-citizens-of-the-united-states" target="_blank" rel="noreferrer">IRS · 非居民遺產稅 FAQ</a></li>
+        <li><a href="https://www.irs.gov/pub/irs-trty/ireland.pdf" target="_blank" rel="noreferrer">IRS · 愛爾蘭—美國稅約</a></li>
+        <li><a href="https://www.dot.gov.tw/singlehtml/ch26?cntId=66157d6d3f2d4f29b8c4da507fee46c7" target="_blank" rel="noreferrer">財政部賦稅署 · 海外所得與基本稅額</a></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-label="研究限制">
+      <details>
+        <summary>AI 研究置信度與投資確定性</summary>
+        <p>QQQM／CNDX／EQQQ 的法定結構、費率、指數與收益處理有高資料置信度；IQQ 的成立、費率與指數目標亦可查核，但其實際交易品質仍屬低置信度。這不代表 Nasdaq-100 未來報酬可預測。資料充分只能回答「基金現在是什麼」，不能回答「十年後會漲多少」。</p>
+      </details>
+      <details>
+        <summary>報告採用的交叉驗證與算術</summary>
+        <p>原始研究已用專案的 financial_rigor 工具計算 0.41% 殖利率情境下的 12.30 bps、6.15 bps、27.30 bps、36.15 bps 與 20 年複利結果，並對 CNDX AUM 的同 USD 來源差異作 3.31% 標記。EQQQ 的 LSE AUM 為 GBP 交易線口徑，未做錯誤的跨幣別相減。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="shell"><p>納斯達克 100 ETF 比較投資研究報告 · 侘寂網頁版 · 2026-07-10。設計以低飽和紙質、留白與不完美的線條呈現資訊層次；內容以可回查的一手資料為主。投資涉及本金損失風險。</p></footer>
+
+  <script>
+    const profiles = {
+      taiwan: { ticker: "CNDX", copy: "愛爾蘭 UCITS、累積型與約 $290 億基金規模，使它成為多數臺灣長期投資人的結構首選。以 ISIN <code>IE00B53SZB19</code> 下單，避免將 CNDX、SXRV、CSNDX 誤當成不同基金。" },
+      liquidity: { ticker: "QQQM", copy: "若你現在就需要可驗證的美國市場規模與交易深度，QQQM 比上市初期的 IQQ 更適合立即執行。代價是美國註冊 ETF 的股利預扣與遺產稅結構。" },
+      cost: { ticker: "IQQ · 先觀察", copy: "IQQ 的淨費率 0.10% 低於 QQQM，但優惠僅至 2027-07-31，且尚無 AUM、30 日價差、持倉與追蹤實績。若要今天買入，QQQM 是已成熟的替代；若能等待，追蹤 IQQ 的實際數據。" },
+      income: { ticker: "EQQQ", copy: "EQQQ 是四檔中最直接的現金流版本：愛爾蘭 UCITS、季配、0.30% TER。若不需要現金，CNDX 的累積型通常能減少再投資與作業摩擦。" }
+    };
+
+    const profileButtons = document.querySelectorAll("[data-profile]");
+    const profileAnswer = document.getElementById("profileAnswer");
+    profileButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const profile = profiles[button.dataset.profile];
+        profileButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        profileAnswer.innerHTML = `<p class="eyebrow">較合適的選擇</p><strong class="answer-ticker">${profile.ticker}</strong><p>${profile.copy}</p>`;
+      });
+    });
+
+    const funds = {
+      QQQM: { cost: 27.3, note: "美國 ETF：0.15% TER + 30% 股利預扣的情境。" },
+      IQQ: { cost: 24.3, note: "保守採 2027 後 0.12% 費率；目前 0.10% 淨費率僅至 2027-07-31。" },
+      CNDX: { cost: 36.15, note: "愛爾蘭 UCITS：0.30% TER + 基金層 15% 美股利預扣的情境。" },
+      EQQQ: { cost: 36.15, note: "同 CNDX 的基金層情境；未加計現金配息後的再投資摩擦。" }
+    };
+    const fundSelect = document.getElementById("fundSelect");
+    const yearsInput = document.getElementById("years");
+    const yearsOutput = document.getElementById("yearsOutput");
+    const futureValue = document.getElementById("futureValue");
+    const simDetail = document.getElementById("simDetail");
+    const formatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
+    function updateSimulation() {
+      const years = Number(yearsInput.value);
+      const fund = funds[fundSelect.value];
+      const value = 100000 * Math.pow(1 + (0.08 - fund.cost / 10000), years);
+      yearsOutput.textContent = years;
+      futureValue.textContent = `$${formatter.format(value)}`;
+      simDetail.textContent = `$100,000 起始本金、稅前年化 8%、${fund.cost.toFixed(2)} bps 年化摩擦的機械情境。${fund.note} 非預測，未把遺產稅定價。`;
+    }
+    fundSelect.addEventListener("change", updateSimulation);
+    yearsInput.addEventListener("input", updateSimulation);
+    updateSimulation();
+
+    const progress = document.getElementById("progress");
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
+    }
+    document.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  </script>
+</body>
+</html>
