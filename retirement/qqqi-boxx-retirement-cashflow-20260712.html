@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QQQI、BOXX 退休現金流研究報告</title>
+  <style>
+    :root {
+      --paper: #efe8d8;
+      --paper-deep: #e4d8c2;
+      --ink: #2e2b26;
+      --muted: #6e675d;
+      --line: rgba(46, 43, 38, .18);
+      --clay: #a66f50;
+      --clay-deep: #7e4d38;
+      --moss: #65715e;
+      --moss-deep: #4d5848;
+      --sand: #c4a879;
+      --warning: #9b613d;
+      --white: #f8f4ea;
+      --shadow: 0 18px 50px rgba(70, 52, 36, .11);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(196, 168, 121, .22), transparent 28rem),
+        radial-gradient(circle at 88% 24%, rgba(166, 111, 80, .10), transparent 24rem),
+        var(--paper);
+      font-family: "Iowan Old Style", "Baskerville", "Noto Serif TC", Georgia, serif;
+      line-height: 1.72;
+    }
+
+    a { color: var(--clay-deep); text-underline-offset: 3px; }
+
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+
+    .masthead { padding: 66px 0 34px; }
+    .eyebrow { margin: 0 0 10px; color: var(--clay-deep); letter-spacing: .16em; font-size: .78rem; }
+    h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+    h1 { max-width: 820px; margin: 0; font-size: clamp(2.25rem, 5vw, 4.4rem); }
+    h2 { margin: 0 0 18px; font-size: clamp(1.5rem, 3vw, 2.15rem); }
+    h3 { margin: 0 0 10px; font-size: 1.18rem; }
+    p { margin: 0 0 15px; }
+    .lead { max-width: 780px; margin-top: 22px; color: var(--muted); font-size: 1.06rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; color: var(--muted); font-size: .9rem; }
+    .meta span::before { content: "·"; margin-right: 8px; color: var(--clay); }
+
+    .rule { height: 1px; margin: 26px 0 42px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+
+    section { margin: 0 0 52px; }
+    .section-kicker { margin: 0 0 8px; color: var(--moss-deep); font-size: .79rem; letter-spacing: .14em; }
+
+    .callout { 
+      padding: 24px 26px;
+      border-left: 4px solid var(--clay);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: rgba(248, 244, 234, .66);
+      box-shadow: var(--shadow);
+    }
+    .callout strong { color: var(--clay-deep); }
+    .callout.warning { border-color: var(--warning); }
+
+    .recommendation {
+      position: relative;
+      padding: 30px 32px;
+      border: 2px solid var(--clay-deep);
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(248, 244, 234, .94), rgba(228, 216, 194, .72));
+      box-shadow: 0 20px 56px rgba(126, 77, 56, .18);
+    }
+    .recommendation::before {
+      content: "AI分析總結";
+      position: absolute;
+      top: -14px;
+      left: 24px;
+      padding: 2px 12px;
+      border-radius: 999px;
+      background: var(--clay-deep);
+      color: var(--white);
+      font-size: .78rem;
+      letter-spacing: .12em;
+    }
+    .recommendation.allocation::before { content: "配置建議"; }
+    .recommendation h2 { margin-bottom: 12px; color: var(--clay-deep); }
+    .recommendation .verdict { margin: 0 0 18px; font-size: clamp(1.2rem, 2.4vw, 1.65rem); line-height: 1.45; }
+    .recommendation .verdict strong { color: var(--clay-deep); }
+    .recommendation .grid { margin-top: 20px; }
+
+    .grid { display: grid; gap: 18px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .panel {
+      padding: 24px;
+      border: 1px solid rgba(46, 43, 38, .11);
+      border-radius: var(--radius);
+      background: rgba(248, 244, 234, .55);
+      box-shadow: var(--shadow);
+    }
+    .panel.soft { background: rgba(228, 216, 194, .45); box-shadow: none; }
+    .metric { font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.1; color: var(--clay-deep); }
+    .metric.moss { color: var(--moss-deep); }
+    .label { color: var(--muted); font-size: .84rem; }
+    .fine { color: var(--muted); font-size: .88rem; }
+    .tiny { color: var(--muted); font-size: .77rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: .91rem; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--moss-deep); font-weight: 500; }
+    tr:last-child td { border-bottom: 0; }
+    .num { text-align: right; white-space: nowrap; }
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(101, 113, 94, .14); color: var(--moss-deep); font-size: .76rem; }
+    .tag.clay { background: rgba(166, 111, 80, .14); color: var(--clay-deep); }
+    .tag.warn { background: rgba(155, 97, 61, .16); color: var(--warning); }
+
+    .chart-wrap { position: relative; margin-top: 18px; }
+    .chart-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; color: var(--muted); font-size: .84rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { width: 22px; height: 3px; border-radius: 3px; background: var(--clay); }
+    .swatch.moss { background: var(--moss); }
+    .swatch.sand { background: var(--sand); }
+    .swatch.ink { background: var(--ink); }
+    .chart-note { margin-top: 12px; color: var(--muted); font-size: .82rem; }
+
+    .controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0 6px; }
+    label { display: block; color: var(--muted); font-size: .82rem; }
+    input[type="range"] { width: 100%; accent-color: var(--clay); }
+    .control-value { display: flex; justify-content: space-between; gap: 8px; color: var(--ink); font-size: .94rem; }
+    .scenario-total { margin-top: 16px; color: var(--muted); font-size: .9rem; }
+    .scenario-total strong { color: var(--ink); font-size: 1.05rem; }
+
+    .score { color: var(--clay-deep); letter-spacing: .06em; white-space: nowrap; }
+    .decision { border-top: 1px solid var(--line); padding-top: 15px; margin-top: 15px; }
+    .decision:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+    .decision b { color: var(--moss-deep); }
+
+    .sources { columns: 2 320px; column-gap: 34px; }
+    .sources li { break-inside: avoid; margin-bottom: 8px; font-size: .84rem; }
+    footer { padding: 8px 0 70px; color: var(--muted); font-size: .82rem; }
+
+    @media (max-width: 820px) {
+      .grid.two, .grid.three, .controls { grid-template-columns: 1fr; }
+      .masthead { padding-top: 42px; }
+      .grid > *, .controls > *, .panel { min-width: 0; }
+      .panel { padding: 20px; overflow-x: auto; }
+      table { display: block; overflow-x: auto; white-space: normal; }
+      th, td { min-width: 0; }
+      .num { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <p class="eyebrow">RETIREMENT CASH FLOW · ETF RESEARCH</p>
+      <h1>QQQI、BOXX：<br>退休後十年現金流的兩種節奏</h1>
+      <p class="lead">這不是一場「誰的殖利率比較高」的競賽，而是兩種完全不同的提款方式：QQQI 把股票與期權權利金分配出來；BOXX 把短期利率收益留在淨值裡。真正要問的是，哪一種收入在壓力年份仍能讓生活不被迫改變。</p>
+      <div class="meta">
+        <span>資料截止 2026-07-12</span>
+        <span>價格資料至 2026-07-10</span>
+        <span>幣別 USD</span>
+        <span>非投資、稅務或法律意見</span>
+      </div>
+    </header>
+
+    <div class="rule"></div>
+
+    <section>
+      <p class="section-kicker">先看答案</p>
+      <div class="callout warning">
+        <h2>如果只能在 QQQI 與 BOXX 二選一</h2>
+        <p><strong>要「每月入帳」：QQQI 比 BOXX 更符合形式，但不應當成固定利息。</strong>它仍是 Nasdaq-100 股票收益策略，配息不保證，並可能包含 Return of Capital（ROC）。</p>
+        <p><strong>要「淨值較穩、接受自己賣出」：BOXX 更接近短期現金替代品。</strong>但它幾乎沒有自然配息；生活費來自定期賣出份額，這是提款計畫，不是配息。</p>
+        <p><strong>要同時處理美國遺產稅：兩者都不是乾淨答案。</strong>QQQI 與 BOXX 都是美國註冊 ETF，複委託不會自動改變基金的法律所在地。</p>
+      </div>
+    </section>
+
+    <section aria-label="QYLD與QQQI的明確建議">
+      <div class="recommendation">
+        <h2>退休現金流：QYLD 優先，QQQI 僅作收益衛星</h2>
+        <p class="verdict"><strong>AI分析總結：如果只在美國上市的 QYLD 與 QQQI 之間選一個，先選 QYLD。</strong>理由不是它配息最高，而是它已有較長的實際運作紀錄；QQQI 則保留給能承受短歷史、主動策略與較高不確定性的投資人。</p>
+        <div class="grid two">
+          <div class="panel soft">
+            <h3>QYLD｜較適合退休現金流的二選一</h3>
+            <table>
+              <tr><th>成立</th><td class="num">2013-12-11</td></tr>
+              <tr><th>費用率</th><td class="num">0.60%</td></tr>
+              <tr><th>最新 distribution rate</th><td class="num">11.83%</td></tr>
+              <tr><th>$1M 粗略年現金</th><td class="num">約 $118,300</td></tr>
+              <tr><th>10 年年化總報酬</th><td class="num">10.10% NAV</td></tr>
+            </table>
+            <p class="fine" style="margin-top:14px">優點：規則較機械、已有十年紀錄、每月配息已持續多年。缺點：ATM buy-write 會犧牲較多上漲空間，仍是股票型 ETF。</p>
+          </div>
+          <div class="panel">
+            <h3>QQQI｜較高收益，但只放衛星部位</h3>
+            <table>
+              <tr><th>成立</th><td class="num">2024-01-29</td></tr>
+              <tr><th>費用率</th><td class="num">0.68%</td></tr>
+              <tr><th>最新 distribution rate</th><td class="num">14.05%</td></tr>
+              <tr><th>$1M 粗略年現金</th><td class="num">約 $140,500</td></tr>
+              <tr><th>完整 10 年績效</th><td class="num">尚無</td></tr>
+            </table>
+            <p class="fine" style="margin-top:14px">優點：目前配息率較高，主動策略可能保留部分上漲空間。缺點：樣本短、策略依賴管理判斷，配息可能含 ROC，不能當固定利息。</p>
+          </div>
+        </div>
+        <p class="tiny" style="margin-top:20px">注意：QYLD 與 QQQI 的 distribution rate 都不是保證總報酬；兩者均可能含 Return of Capital。以上 $1M 為稅前、費用與匯率未調整的靜態換算，不是收益承諾。</p>
+      </div>
+    </section>
+
+    <section aria-label="300萬美元退休資金配置建議">
+      <div class="recommendation allocation">
+        <h2>300 萬美元：QQQ、QYLD、QQQI 的退休配置</h2>
+        <p class="verdict"><strong>AI分析總結配置：QQQ 35%／QYLD 45%／QQQI 20%。</strong>把 QYLD 當作現金流核心，QQQ 保留長期成長與抗通膨的引擎，QQQI 僅作較高收益但歷史較短的衛星部位。</p>
+        <div class="grid three">
+          <div class="panel soft">
+            <h3>QQQ｜35%</h3>
+            <div class="metric">$1,050,000</div>
+            <p class="fine">成長核心；不以固定月配為目標。</p>
+            <p><strong>粗略年現金：約 $4,515</strong></p>
+          </div>
+          <div class="panel soft">
+            <h3>QYLD｜45%</h3>
+            <div class="metric">$1,350,000</div>
+            <p class="fine">成熟的 Nasdaq-100 buy-write 現金流核心。</p>
+            <p><strong>粗略年現金：約 $159,705</strong></p>
+          </div>
+          <div class="panel">
+            <h3>QQQI｜20%</h3>
+            <div class="metric">$600,000</div>
+            <p class="fine">主動期權收益衛星；配息與總報酬可能偏離。</p>
+            <p><strong>粗略年現金：約 $84,300</strong></p>
+          </div>
+        </div>
+        <div class="panel soft" style="margin-top:18px">
+          <table>
+            <tr><th>三檔合計的 headline 現金分配</th><td class="num"><strong>約 $248,520／年</strong></td></tr>
+            <tr><th>換算月均</th><td class="num"><strong>約 $20,710／月</strong></td></tr>
+            <tr><th>較適合的退休生活費上限</th><td class="num"><strong>先按 4% 提款率：約 $120,000／年</strong></td></tr>
+          </table>
+        </div>
+        <p style="margin-top:18px"><strong>提款規則：</strong>不要把約 $248,520 全部視為可花費薪水；我會先把生活費預算控制在起始資產 4% 左右，即每年約 $120,000、每月約 $10,000，超出的分配先留在現金桶、補足預備金或再平衡。若這 $300 萬是全部退休資產，應先在三檔之外保留至少 24–36 個月生活費的現金／短債。</p>
+        <div class="panel soft" style="margin-top:18px">
+          <h3>這個配置的代價與紀律</h3>
+          <ul>
+            <li>三檔都高度連結 Nasdaq-100；這不是完整分散，科技股估值或市場崩跌時可能同時受傷。</li>
+            <li>QYLD 與 QQQI 的 distribution rate 不是保證報酬，且可能包含 ROC；高配息不等於高總報酬。</li>
+            <li>QQQI 先設定 20% 上限；除非未來累積更長的壓力年份紀錄，否則不因短期配息率較高而加碼。</li>
+            <li>每年檢查一次權重；QQQI 超過 25%、或三檔合計跌幅已影響兩年生活費時，優先用現金桶支應，不在下跌中追配息。</li>
+          </ul>
+        </div>
+        <p class="tiny" style="margin-top:20px">試算口徑：QQQ 使用近期 trailing dividend yield 約 0.43% 作為現金代理；QYLD 使用 11.83% distribution rate；QQQI 使用 14.05% distribution rate。以上均為稅前、費用與匯率未調整的靜態估算，且 QYLD／QQQI 分配可能含 ROC，不是收益承諾。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid three">
+        <div class="panel">
+          <div class="label">QQQI：成立以來實際現金分配</div>
+          <div class="metric">$359,549.80</div>
+          <p class="fine">假設初始 $1,000,000、20,000 股、分配不再投入；2024-02 至 2026-06 共 29 次。</p>
+        </div>
+        <div class="panel">
+          <div class="label">BOXX：成立以來實際現金分配</div>
+          <div class="metric moss">$2,905.90</div>
+          <p class="fine">假設初始 $1,000,000、10,000 股；2024 年一次非零分配，其餘官方紀錄為 0。</p>
+        </div>
+        <div class="panel soft">
+          <div class="label">十年實績可用性</div>
+          <div class="metric">0 年</div>
+          <p class="fine">QQQI 2024 成立、BOXX 2022 成立；兩檔都沒有完整十年實際配息紀錄。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">第一張圖｜可觀察歷史</p>
+      <h2>每投入 100 萬美元，成立以來累積收到多少現金？</h2>
+      <div class="panel">
+        <div class="chart-wrap">
+          <svg id="actualChart" role="img" aria-label="QQQI與BOXX成立以來累積現金分配折線圖" viewBox="0 0 900 390"></svg>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><i class="swatch"></i>QQQI：實際現金分配</span>
+          <span class="legend-item"><i class="swatch moss"></i>BOXX：實際現金分配</span>
+        </div>
+        <p class="chart-note">這張圖是「成立以來真實觀察」，不是過去十年回測。QQQI 使用每股 29 次公開分配資料；BOXX 使用 Alpha Architect 官方分配表。未扣稅、交易成本、匯率，也不含再投資。</p>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">現金流的分水嶺</p>
+      <div class="grid two">
+        <div class="panel">
+          <h3>QQQI：現金很多，但不是債券利息</h3>
+          <table>
+            <tr><th>每月分配（29 次）</th><td class="num">$0.5309–$0.6589 / 股</td></tr>
+            <tr><th>平均每月</th><td class="num">$0.6199 / 股</td></tr>
+            <tr><th>月配變異係數</th><td class="num">4.02%</td></tr>
+            <tr><th>最高／最低相對平均</th><td class="num">+6.29% / −14.36%</td></tr>
+            <tr><th>NEOS distribution rate</th><td class="num">14.05%</td></tr>
+            <tr><th>NEOS 30-day SEC yield</th><td class="num">−0.02%</td></tr>
+          </table>
+          <p class="fine" style="margin-top:14px">解讀：表面月配曲線平滑，不等於十年收益穩定；14.05% 是分配率，不是保證報酬率。SEC yield 與 distribution rate 的落差，提醒我們必須追蹤配息組成與總報酬。</p>
+        </div>
+        <div class="panel">
+          <h3>BOXX：淨值累積，現金要自己取</h3>
+          <table>
+            <tr><th>官方非零分配</th><td class="num">2024-08：$0.29059 / 股</td></tr>
+            <tr><th>2023／2025／2026 截至截點</th><td class="num">官方表列 $0</td></tr>
+            <tr><th>2026-07-10 option yield</th><td class="num">4.11%（費用前）</td></tr>
+            <tr><th>淨費用率</th><td class="num">0.1949%</td></tr>
+            <tr><th>1 年 NAV 總報酬</th><td class="num">3.98%</td></tr>
+            <tr><th>本質</th><td class="num">類短期零息工具，不是保本</td></tr>
+          </table>
+          <p class="fine" style="margin-top:14px">解讀：BOXX 的收益主要在 NAV 裡。若每年提領 4%，要靠賣出少量份額；遇到利率、流動性或市場折價時，提款價格不一定漂亮。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">第二張圖｜未來十年情境</p>
+      <h2>把「配息」和「提款」放到同一把尺上</h2>
+      <div class="callout">
+        <p><strong>這不是歷史回測。</strong>兩檔都沒有十年實績；以下只是把「年現金流率」固定，觀察每年不再投入時，累積可用現金會如何走。可以拖動參數，感受假設變動對退休生活的影響。</p>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <div class="controls">
+          <label>QQQI 現金分配率
+            <span class="control-value"><span>配息，不含本金出售</span><output id="qqqiRateValue">10.0%</output></span>
+            <input id="qqqiRate" type="range" min="0" max="16" step="0.1" value="10">
+          </label>
+          <label>BOXX 提款率
+            <span class="control-value"><span>賣出份額，不是配息</span><output id="boxxRateValue">4.0%</output></span>
+            <input id="boxxRate" type="range" min="0" max="8" step="0.1" value="4">
+          </label>
+          <label>JEPQ UCITS 率
+            <span class="control-value"><span>愛爾蘭、月配股票收益</span><output id="jepqRateValue">8.5%</output></span>
+            <input id="jepqRate" type="range" min="0" max="14" step="0.1" value="8.5">
+          </label>
+          <label>IBTU UCITS 率
+            <span class="control-value"><span>愛爾蘭、短期美債</span><output id="ibtuRateValue">4.1%</output></span>
+            <input id="ibtuRate" type="range" min="0" max="8" step="0.1" value="4.05">
+          </label>
+        </div>
+        <div class="chart-wrap">
+          <svg id="scenarioChart" role="img" aria-label="未來十年現金流情境折線圖" viewBox="0 0 900 390"></svg>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><i class="swatch"></i>QQQI：現金分配</span>
+          <span class="legend-item"><i class="swatch moss"></i>BOXX：賣出份額提款</span>
+          <span class="legend-item"><i class="swatch sand"></i>JEPQ UCITS：月配股票收益</span>
+          <span class="legend-item"><i class="swatch ink"></i>IBTU UCITS：短期國債現金收益</span>
+        </div>
+        <p class="scenario-total" id="scenarioSummary"></p>
+        <p class="chart-note">基準值只是模型起點：QQQI 10%、BOXX 4%、JEPQ 8.5%、IBTU 4.05%。其中 QQQI/JEPQ 是股票收益情境，BOXX 是出售份額情境，IBTU 是短債收益情境；未扣稅、通膨、匯率與費用差異。</p>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">產品地圖</p>
+      <h2>相同的「現金流」字眼，背後是不同風險</h2>
+      <div class="panel">
+        <table>
+          <thead><tr><th>標的</th><th>法律 domicile</th><th>收益來源</th><th>現金政策</th><th>退休角色</th><th>遺產稅觀察</th></tr></thead>
+          <tbody>
+            <tr><td><strong>QQQI</strong><br><span class="tag clay">美國 ETF</span></td><td>美國</td><td>Nasdaq-100 股票＋NDX call / call spread</td><td>月配，金額浮動；可能含 ROC、權利金、股息與資本利得</td><td>高風險收益衛星</td><td>美國公司組織 ETF 份額，需高度注意 US-situs</td></tr>
+            <tr><td><strong>BOXX</strong><br><span class="tag clay">美國 ETF</span></td><td>美國</td><td>SPX／ETF box spread，收益反映在 NAV</td><td>非固定配息；2024 一次 $0.29059，主要靠賣份額提款</td><td>短期利率替代，非自然現金流</td><td>同樣不能把複委託當成遺產稅屏障</td></tr>
+            <tr><td><strong>JEPQ UCITS</strong><br><span class="tag">愛爾蘭 UCITS</span></td><td>愛爾蘭</td><td>大型美股＋主動期權收益 overlay</td><td>USD 配息級別月配；不保證</td><td>QQQI 的境外股票收益近似品</td><td>基金份額結構通常比美國 ETF 有利，但需按 ISIN 取得法律意見</td></tr>
+            <tr><td><strong>QYLD UCITS</strong><br><span class="tag">愛爾蘭 UCITS</span></td><td>愛爾蘭</td><td>合成 Nasdaq-100 buy-write，swap</td><td>USD distributing share class 月配</td><td>機械化高收益衛星</td><td>非美國基金份額；另有 swap 對手方與股票風險</td></tr>
+            <tr><td><strong>IBTU</strong><br><span class="tag">愛爾蘭 UCITS</span></td><td>愛爾蘭</td><td>實體持有 0–1 年美國國庫券</td><td>USD distributing，半年配；YTM 約 3.84%、追蹤配息率約 4.05%</td><td>現金桶核心</td><td>基金法律發行人非美國公司；仍不等於免台灣遺產稅</td></tr>
+            <tr><td><strong>US03</strong><br><span class="tag">愛爾蘭 UCITS</span></td><td>愛爾蘭</td><td>實體持有 0–3 個月美國國庫券</td><td>USD distributing，半年配；YTM 約 3.67%、追蹤配息率約 3.92%</td><td>更短、更直觀的現金桶</td><td>同上；費用低，資產透明</td></tr>
+            <tr><td><strong>IB01</strong><br><span class="tag">愛爾蘭 UCITS</span></td><td>愛爾蘭</td><td>實體持有 0–1 年美國國庫券</td><td>USD accumulating；不直接配現金，需自行賣出</td><td>累積後定期提款</td><td>同上；適合「總報酬提款」而非自然月配</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">四維判斷</p>
+      <h2>退休者真正要買的是「可持續的提款系統」</h2>
+      <div class="grid two">
+        <div class="panel">
+          <div class="decision"><b>生意機制</b><br>QQQI 是股票收益策略；BOXX 是 box spread 利差策略。兩者都不是銀行存款，也不是保本工具。</div>
+          <div class="decision"><b>財務與現金</b><br>QQQI 的實際月配金額目前平滑，但樣本僅 29 次；BOXX 的 NAV 累積相對穩，卻幾乎不直接配息。</div>
+          <div class="decision"><b>產業與替代品</b><br>沒有找到可確認的愛爾蘭／盧森堡 UCITS 版 BOXX；境外替代主要是短期國債、超短債或 overnight-rate swap。</div>
+          <div class="decision"><b>風險與遺產</b><br>QQQI 承擔科技股下跌與上漲封頂；BOXX 承擔衍生品、流動性與利率風險。兩者均需處理美國遺產稅問題。</div>
+        </div>
+        <div class="panel soft">
+          <h3>評分（1–5 星）</h3>
+          <table>
+            <tr><th>評估項目</th><th class="num">QQQI</th><th class="num">BOXX</th></tr>
+            <tr><td>現金分配頻率</td><td class="num score">★★★★☆</td><td class="num score">★☆☆☆☆</td></tr>
+            <tr><td>現金分配穩定性</td><td class="num score">★★★☆☆</td><td class="num score">★☆☆☆☆</td></tr>
+            <tr><td>NAV 相對穩定性</td><td class="num score">★★☆☆☆</td><td class="num score">★★★★☆</td></tr>
+            <tr><td>機制透明度</td><td class="num score">★★★☆☆</td><td class="num score">★★★☆☆</td></tr>
+            <tr><td>退休核心現金流適配</td><td class="num score">★★☆☆☆</td><td class="num score">★★★☆☆</td></tr>
+            <tr><td>美國遺產稅適配</td><td class="num score">★☆☆☆☆</td><td class="num score">★☆☆☆☆</td></tr>
+          </table>
+          <p class="fine" style="margin-top:14px">評分不是報酬預測；它只回答「對退休現金流任務的適配度」。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">遺產稅與複委託</p>
+      <h2>「在英國交易」不等於「英國免遺產稅」</h2>
+      <div class="callout warning">
+        <p><strong>美國端：</strong>IRS 說明，非美國公民、非美國居民的美國 situs 資產超過 <strong>$60,000</strong>，通常就要檢查 Form 706-NA 申報；美國公司股票即使證券放在海外或以 nominee 名義持有，仍可能被視為美國境內資產。$60,000 是申報門檻，不是「免稅額」或自動免稅承諾。</p>
+        <p><strong>產品端：</strong>QQQI 與 BOXX 是美國註冊 ETF。改用複委託、海外券商、倫敦交易所掛牌，都不會自動改變基金法律發行人的所在地。</p>
+        <p><strong>境外 UCITS：</strong>愛爾蘭基金份額在美國遺產稅的「基金股份所在地」層面通常更有利，但這是結構性判斷，不是 IRS 對每檔 ISIN 的個別裁定。仍要讓跨境稅務律師與券商確認。</p>
+        <p><strong>台灣端：</strong>台灣財政部資料指出，經常居住台灣的中華民國國民，原則上以境內外全部遺產作為課稅範圍。換成愛爾蘭 UCITS 可能降低美國遺產稅暴露，不代表免除台灣遺產稅。</p>
+        <p><strong>英國／愛爾蘭：</strong>英國不是免遺產稅國；愛爾蘭也有 Capital Acquisitions Tax，現行稅率 33%。「基金 domicile」和「投資人稅務居民身分」必須分開分析。</p>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">可執行的退休框架</p>
+      <h2>先把生活費隔離，再談高配息</h2>
+      <div class="grid two">
+        <div class="panel">
+          <h3>較穩健的順序</h3>
+          <ol>
+            <li>先留出 24–36 個月生活費，放在現金、短天期國債或高流動性現金桶。</li>
+            <li>把 IBTU／US03／IB01 類工具視為「現金管理」候選，而不是追逐高殖利率。</li>
+            <li>QQQI、JEPQ、QYLD 類股票收益策略只作衛星，不用它們單獨支付全部生活費。</li>
+            <li>BOXX 若使用，要事先寫好按月／按季賣出份額的規則；不要把「NAV 上漲」誤認成「現金已入帳」。</li>
+            <li>提款率、通膨、匯率與台灣最低稅負，至少每年重新檢查一次。</li>
+          </ol>
+        </div>
+        <div class="panel soft">
+          <h3>需要向複委託券商索取的五個答案</h3>
+          <ol>
+            <li>法律發行人與 ISIN，不只交易所 ticker。</li>
+            <li>基金 domicile、配息級別、KID／PRIIPs 文件。</li>
+            <li>死亡後資產凍結、轉移或出售的實際流程與時程。</li>
+            <li>W-8BEN、1042-S、配息分類與 ROC 的申報方式。</li>
+            <li>券商、保管銀行、清算商各自扮演的 nominee 角色。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">最後結論</p>
+      <div class="callout">
+        <p><strong>QYLD 是美國上市 QYLD 與 QQQI 二選一時的優先選項；QQQI 則保留給收益需求較高、能承受較短歷史與較高策略不確定性的衛星部位。</strong>BOXX 適合把「較接近短期利率的總報酬」留在淨值，再由投資人自行提款。對退休者而言，QQQI／QYLD 的共同問題是本金與配息都受股票市場影響；BOXX 的問題是它不會替你發薪水。若把複委託與遺產稅也放進來，愛爾蘭 UCITS 的短期國債現金桶值得優先研究。</p>
+        <p>本報告最重要的誠實限制：這兩檔 ETF 都沒有十年實績；折線圖的十年部分是可調整的情境，不是歷史事實。資料信心高於投資確定性，退休生活費不應建立在單一基金的高分配率上。</p>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">資料來源</p>
+      <div class="panel">
+        <ul class="sources">
+          <li><a href="https://neosfunds.com/qqqi/" target="_blank" rel="noreferrer">NEOS QQQI 官方頁面</a>：策略、費用、月配、distribution rate、SEC yield、績效。</li>
+          <li><a href="https://stockanalysis.com/etf/qqqi/dividend/" target="_blank" rel="noreferrer">StockAnalysis QQQI 配息歷史</a>：29 次分配金額與支付日期。</li>
+          <li><a href="https://funds.alphaarchitect.com/boxetf/" target="_blank" rel="noreferrer">Alpha Architect BOXX 官方頁面</a>：option yield、費用、績效與分配表。</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1592900/000159290025000243/boxx497ksummaryprospectus.htm" target="_blank" rel="noreferrer">SEC BOXX Summary Prospectus</a>：box spread、分配與衍生品風險。</li>
+          <li><a href="https://stockanalysis.com/etf/boxx/dividend/" target="_blank" rel="noreferrer">StockAnalysis BOXX 配息歷史</a>：獨立交叉來源。</li>
+          <li><a href="https://www.invesco.com/qqq-etf/en/home.html" target="_blank" rel="noreferrer">Invesco QQQ 官方頁面</a>：Nasdaq-100 追蹤、費用率與績效資料。</li>
+          <li><a href="https://stockanalysis.com/etf/qqq/" target="_blank" rel="noreferrer">StockAnalysis QQQ</a>：近期股息殖利率交叉參考。</li>
+          <li><a href="https://www.globalxetfs.com/funds/qyld" target="_blank" rel="noreferrer">Global X QYLD 美國版官方頁面</a>：buy-write 策略、0.60% 費用、月配、distribution rate 與 10 年總報酬。</li>
+          <li><a href="https://am.jpmorgan.com/fr/fr/asset-management/per/products/jpm-nasdaq-equity-premium-income-active-ucits-etf-usd-dist-ie000u9j8hx9" target="_blank" rel="noreferrer">JPMorgan JEPQ UCITS</a>：愛爾蘭 domicile、0.35%、USD 月配級別。</li>
+          <li><a href="https://globalxetfs.eu/funds/qyld" target="_blank" rel="noreferrer">Global X QYLD UCITS</a>：愛爾蘭 domicile、合成 buy-write、0.45%、月配。</li>
+          <li><a href="https://www.ishares.com/uk/professional/en/products/307241/ishares-treasury-bond-0-1yr-ucits-etf" target="_blank" rel="noreferrer">iShares IBTU</a>：愛爾蘭、0–1 年美國國債、0.07%、YTM 與追蹤配息率。</li>
+          <li><a href="https://www.ishares.com/uk/individual/en/products/337772/ishares-treasury-bond-0-3-month-ucits-etf" target="_blank" rel="noreferrer">iShares US03</a>：愛爾蘭、0–3 個月美國國庫券、0.07%、半年配。</li>
+          <li><a href="https://www.ishares.com/uk/individual/en/products/307243/ishares-treasury-bond-0-1yr-ucits-etf" target="_blank" rel="noreferrer">iShares IB01</a>：愛爾蘭、0–1 年美國國債、累積型。</li>
+          <li><a href="https://www.irs.gov/individuals/international-taxpayers/some-nonresidents-with-us-assets-must-file-estate-tax-returns" target="_blank" rel="noreferrer">IRS：nonresidents with U.S. assets</a>：$60,000 申報門檻與 U.S.-situs 資產例子。</li>
+          <li><a href="https://www.irs.gov/instructions/i706na" target="_blank" rel="noreferrer">IRS Form 706-NA instructions</a>：非居民非公民遺產稅申報。</li>
+          <li><a href="https://www.gov.uk/guidance/inheritance-tax-if-youre-a-long-term-uk-resident" target="_blank" rel="noreferrer">HMRC：UK inheritance tax</a>：英國長期居民的海外資產規則。</li>
+          <li><a href="https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/cat-rates.aspx" target="_blank" rel="noreferrer">Irish Revenue：CAT</a>：愛爾蘭 Capital Acquisitions Tax 33%。</li>
+          <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/basic-tax-question/oversea-income/awYgOG9" target="_blank" rel="noreferrer">台灣財政部：海外所得與基本稅額</a>。</li>
+          <li><a href="https://investtaiwan.nat.gov.tw/showPage?lang=cht&menuNum=9&search=71" target="_blank" rel="noreferrer">台灣遺產及贈與稅說明</a>：境內外遺產課稅原則與稅率。</li>
+        </ul>
+        <p class="tiny">試算紀錄：QQQI 每股累計分配 $17.97749 × 20,000 股 = $359,549.80；BOXX $0.29059 × 10,000 股 = $2,905.90；配置方案 $3,000,000 × (35%×0.43% + 45%×11.83% + 20%×14.05%) = $248,520／年。統計與交叉驗證使用專案 financial_rigor.py 完成。模型假設、稅務分類與未來配息均不保證。</p>
+      </div>
+    </section>
+
+    <footer>AI Berkshire · 退休現金流研究 · 2026-07-12</footer>
+  </main>
+
+  <script>
+    const colors = {
+      clay: "#a66f50",
+      moss: "#65715e",
+      sand: "#c4a879",
+      ink: "#2e2b26",
+      muted: "#6e675d",
+      line: "rgba(46,43,38,.16)"
+    };
+
+    const actualLabels = ["2024-12", "2025-12", "2026-06"];
+    const actualSeries = [
+      { name: "QQQI", color: colors.clay, values: [134588, 283458, 359549.8] },
+      { name: "BOXX", color: colors.moss, values: [0, 2905.9, 2905.9] }
+    ];
+
+    function money(value) {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+    }
+
+    function svgText(x, y, value, opts = {}) {
+      const anchor = opts.anchor || "start";
+      const fill = opts.fill || colors.muted;
+      const size = opts.size || 12;
+      return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${size}" font-family="Georgia, serif">${value}</text>`;
+    }
+
+    function renderLineChart(id, labels, series, formatter, maxOverride = null) {
+      const svg = document.getElementById(id);
+      const width = 900, height = 390;
+      const margin = { top: 24, right: 28, bottom: 54, left: 80 };
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+      const all = series.flatMap(s => s.values);
+      const max = maxOverride || Math.max(1, ...all) * 1.08;
+      const x = i => margin.left + (labels.length === 1 ? plotW / 2 : i * plotW / (labels.length - 1));
+      const y = v => margin.top + plotH - (v / max) * plotH;
+      const ticks = 4;
+      let markup = "";
+      for (let i = 0; i <= ticks; i++) {
+        const v = max * i / ticks;
+        const yy = y(v);
+        markup += `<line x1="${margin.left}" y1="${yy}" x2="${width - margin.right}" y2="${yy}" stroke="${colors.line}" stroke-width="1"/>`;
+        markup += svgText(margin.left - 12, yy + 4, formatter(v), { anchor: "end", size: 11 });
+      }
+      markup += `<line x1="${margin.left}" y1="${margin.top}" x2="${margin.left}" y2="${margin.top + plotH}" stroke="${colors.line}"/>`;
+      markup += `<line x1="${margin.left}" y1="${margin.top + plotH}" x2="${width - margin.right}" y2="${margin.top + plotH}" stroke="${colors.line}"/>`;
+      labels.forEach((label, i) => {
+        markup += svgText(x(i), height - 22, label, { anchor: "middle", size: 11 });
+      });
+      series.forEach((s, seriesIndex) => {
+        const points = s.values.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+        markup += `<polyline points="${points}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+        s.values.forEach((v, i) => {
+          const label = `${s.name} ${labels[i]} ${formatter(v)}`;
+          markup += `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${s.color}" stroke="${colors.ink}" stroke-width="1"><title>${label}</title></circle>`;
+          if (i === s.values.length - 1 || labels.length <= 4) {
+            markup += svgText(x(i), y(v) - 12 - (seriesIndex * 14), formatter(v), { anchor: i === s.values.length - 1 ? "end" : "middle", fill: colors.ink, size: 11 });
+          }
+        });
+      });
+      svg.innerHTML = markup;
+    }
+
+    renderLineChart("actualChart", actualLabels, actualSeries, value => money(value), 390000);
+
+    const rateInputs = {
+      qqqi: document.getElementById("qqqiRate"),
+      boxx: document.getElementById("boxxRate"),
+      jepq: document.getElementById("jepqRate"),
+      ibtu: document.getElementById("ibtuRate")
+    };
+
+    const rateOutputs = {
+      qqqi: document.getElementById("qqqiRateValue"),
+      boxx: document.getElementById("boxxRateValue"),
+      jepq: document.getElementById("jepqRateValue"),
+      ibtu: document.getElementById("ibtuRateValue")
+    };
+
+    function scenarioData() {
+      const years = Array.from({ length: 11 }, (_, i) => i);
+      const values = Object.fromEntries(Object.entries(rateInputs).map(([key, input]) => [key, Number(input.value) / 100]));
+      const make = key => years.map(year => 1000000 * values[key] * year);
+      return { years, values, series: [
+        { name: "QQQI", color: colors.clay, values: make("qqqi") },
+        { name: "BOXX", color: colors.moss, values: make("boxx") },
+        { name: "JEPQ UCITS", color: colors.sand, values: make("jepq") },
+        { name: "IBTU UCITS", color: colors.ink, values: make("ibtu") }
+      ] };
+    }
+
+    function updateScenario() {
+      Object.entries(rateInputs).forEach(([key, input]) => {
+        rateOutputs[key].textContent = `${Number(input.value).toFixed(1)}%`;
+      });
+      const data = scenarioData();
+      renderLineChart("scenarioChart", data.years.map(year => year === 0 ? "現在" : `第${year}年`), data.series, value => value === 0 ? "$0" : `$${Math.round(value / 1000)}k`, 1400000);
+      const last = data.series.map(s => `${s.name} ${money(s.values.at(-1))}`).join("　·　");
+      document.getElementById("scenarioSummary").innerHTML = `第 10 年累積可用現金：<strong>${last}</strong>`;
+    }
+
+    Object.values(rateInputs).forEach(input => input.addEventListener("input", updateScenario));
+    updateScenario();
+  </script>
+</body>
+</html>
